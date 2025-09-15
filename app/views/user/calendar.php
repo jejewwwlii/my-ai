@@ -1,6 +1,7 @@
 <link href='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.css' rel='stylesheet' />
 <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.js'></script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
 
 <body>
   <!-- Header -->
@@ -19,9 +20,13 @@
     <!-- Sidebar -->
     <div class="calendar-sidebar">
       <div class="detail-box">
-        <h4>📅 Detail Kegiatan</h4>
+        <div class="detail-header">
+          <i class="fa-regular fa-calendar"></i>
+          <h4>Detail Kegiatan</h4>
+        </div>
         <div id="detail-content">Pilih tanggal untuk melihat detail kegiatan</div>
       </div>
+
 
       <div class="legend-box">
         <h4>Keterangan</h4>

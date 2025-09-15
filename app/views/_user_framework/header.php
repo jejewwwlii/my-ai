@@ -41,10 +41,10 @@
                 <a href="<?php echo BASE_URL; ?>user/about" class="mx-2">About Us</a>
 
                 <!-- Profile -->
-                <a href="<?php echo BASE_URL; ?>user/profile" class="profile-link">
-                    <i class="fas fa-user"></i>
-                    <span>Profile</span>
+                <a href="javascript:void(0)" onclick="openProfilePopup()" class="profile-link">
+                    <i class="fas fa-user"></i> <span>Profile</span>
                 </a>
+
             </div>
 
         </div>

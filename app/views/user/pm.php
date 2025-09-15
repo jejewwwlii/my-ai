@@ -1,280 +1,157 @@
 <body>
-  <div class="title-section">
-    <h1>Persekutuan Mahasiswa</h1>
+  <!-- Title -->
+  <section class="pm-title">
+    <h1>PM UKRIDA</h1>
+    <p>Persekutuan Mahasiswa Ukrida</p>
+  </section>
+
+ <!-- Tentang PM + Galeri -->
+<section class="pm-section">
+  <h2>Tentang PM</h2>
+  <p>
+    <strong>Persetuan Mahasiswa Ukrida</strong> adalah komunitas dibawah naungan Unit Pengembangan Spiritualitas UKRIDA
+    dalam mempersiapkan ibadah dan persekutuan sebagai wadah meningkatkan iman kristiani mahasiswa.
+  </p>
+
+  <!-- Visi Misi -->
+  <section class="pm-section">
+    <h2>Visi & Misi</h2>
+    <div class="pm-grid-2">
+      <div class="pm-card text-center">
+        <i class="fas fa-heart fa-2x text-primary mb-3"></i>
+        <h4>Visi</h4>
+        <p>
+          Student Today
+          Leader Tomorrow
+        </p>
+      </div>
+
+      <div class="pm-card text-center">
+        <i class="fas fa-bullseye fa-2x text-primary mb-3"></i>
+        <h4>Misi</h4>
+        <ul>
+          <li>Penginjilan</li>
+          <li>Pemuridan</li>
+          <li>Pelipatgandaan</li>
+          <li>Pengutusan</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kepengurusan -->
+<section class="pm-section">
+  <h2>Kepengurusan</h2>
+  <div class="pm-grid-3">
+
+    <div class="pm-card text-center">
+      <img src="../assets/ketua.jpg" alt="Fernanda" class="profile-img">
+      <h3>Fernanda Revalina</h3>
+      <h4>Ketua</h4>
+      <p>Memimpin seluruh kegiatan organisasi dan koordinasi program</p>
+    </div>
+
+    <div class="pm-card text-center">
+      <img src="../assets/sekre.jpg" alt="Kezia" class="profile-img">
+      <h3>Kezia Nathania</h3>
+      <h4>Sekretaris</h4>
+      <p>Mengelola administrasi, notulensi, dan arsip organisasi</p>
+    </div>
+
+    <div class="pm-card text-center">
+      <img src="../assets/ben.jpg" alt="Rafael" class="profile-img">
+      <h3>Rafael Fernando</h3>
+      <h4>Bendahara</h4>
+      <p>Mengelola keuangan organisasi dengan transparan dan akuntabel</p>
+    </div>
+
   </div>
+</section>
 
-  <div class="container">
-    <div class="swiper mySwiper">
-      <div class="swiper-wrapper">
-        <div class="swiper-slide"><img src="../assets/pm.jpg" alt="Voxa 1"></div>
-        <div class="swiper-slide"><img src="../assets/ret.jpg" alt="Voxa 2"></div>
-        <div class="swiper-slide"><img src="../assets/gh.jpg" alt="Voxa 3"></div>
-      </div>
-      <div class="swiper-button-next"></div>
-      <div class="swiper-button-prev"></div>
-      <div class="swiper-pagination"></div>
-    </div>
-
-    <!-- Tentang Kami -->
-    <div class="section">
-      <h2>Tentang PM</h2>
-      <p>Persetuan Mahasiswa (PM) adalah salah satu Unit Kegiatan Mahasiswa Paduan Suara. Arti nama Voxa adalah Suara Emas. Voxa hadir sebagai wadah untuk mengembangkan talenta vokal mahasiswa dalam suasana yang profesional dan penuh kekeluargaan.</p>
-    </div>
-
-    <!-- Visi Misi -->
-    <div class="section">
-      <h2>Visi</h2>
-      <p>Student Today, Leader Tomorrow</p>
-    </div>
-    <div class="section">
-      <h2>Misi</h2>
-      <ul>
-        <li>Penginjilan</li>
-        <li>Pemuridan</li>
-        <li>Pelipatgandaan</li>
-        <li>Pengutusan</li>
-      </ul>
-    </div>
-
-     <!-- Kepengurusan -->
-    <div class="section">
-      <h2>Kepengurusan</h2>
-      <div class="row gy-4 justify-content-center">
-
-        <div class="col-md-6">
-          <div class="card hover-card">
-            <img src="../assets/bph1.jpg" class="card-img-top" alt="Lomba 1">
-            <div class="card-body">
-              <h5 class="card-title">BPH Kampus 1</h5>
-              <ul class="card-text">
-                <li>Ketua: Nathanel Lodwig Ananto</li>
-                <li>Wakil Ketua: Fernanda Revalina Yaputra</li>
-                <li>Bendahara: Voice Eulogia Limpele</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-md-6">
-          <div class="card hover-card">
-            <img src="../assets/bph2.jpg" class="card-img-top" alt="Lomba 1">
-            <div class="card-body">
-              <h5 class="card-title">BPH Kampus 2</h5>
-              <ul class="card-text">
-                <li>Ketua: Ester Artha Romauli</li>
-                <li>Wakil Ketua: Sandyka Dwionegoro Diraji</li>
-                <li>Bendahara: Lestiana Laia</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-md-6">
-          <div class="card hover-card">
-            <img src="../assets/ip1.jpg" class="card-img-top" alt="Lomba 1">
-            <div class="card-body">
-              <h5 class="card-title">Ibadah & Pelayan 1</h5>
-              <ul class="card-text">
-                <li>Koordinator: Samantha Febriyanti</li>
-                <li>Isaiah Nicodemus</li>
-                <li>Kevin D. D. S. Nababan</li>
-                <li>Jeremiah Jacob Hartadhi</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-md-6">
-          <div class="card hover-card">
-            <img src="../assets/ip2.jpg" class="card-img-top" alt="Lomba 1">
-            <div class="card-body">
-              <h5 class="card-title">Ibadah & Pelayan 2</h5>
-              <ul class="card-text">
-                <li>Koordinator: Jason Tiovardi</li>
-                <li>Maria</li>
-                <li>Kezia Nathania Angelina</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-md-6">
-          <div class="card hover-card">
-            <img src="../assets/per.jpg" class="card-img-top" alt="Lomba 1">
-            <div class="card-body">
-              <h5 class="card-title">Persekutuan</h5>
-              <ul class="card-text">
-                <li>Koordinator: Heri</li>
-                <li>Kristy Ananda Lie</li>
-                <li>Louie Jason Liman</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-md-6">
-          <div class="card hover-card">
-            <img src="../assets/mulmed.jpg" class="card-img-top" alt="Lomba 1">
-            <div class="card-body">
-              <h5 class="card-title">Multimedia & Humas</h5>
-              <ul class="card-text">
-                <li>Koordinator: Rafael Fernando</li>
-                <li>Yesaya Nefuel Setiawan</li>
-                <li>Arnoldina Y. O. Murtiningrum</li>
-                <li>Audrey Daniella R.</li>
-                <li>Theresia Nikhen Palupi</li>
-                <li>Abigail Glory S. Yawan</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-md-6">
-          <div class="card hover-card">
-            <img src="../assets/pd1.jpg" class="card-img-top" alt="Lomba 1">
-            <div class="card-body">
-              <h5 class="card-title">Pembinaan dan Doa 1</h5>
-              <ul class="card-text">
-                <li>Koordinator: Christoper Kevin</li>
-                <li>Nathania Valentine</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-md-6">
-          <div class="card hover-card">
-            <img src="../assets/pd2.jpg" class="card-img-top" alt="Lomba 1">
-            <div class="card-body">
-              <h5 class="card-title">Pembinaan dan Doa 2</h5>
-              <ul class="card-text">
-                <li>Koordinator: Natanael Sitompul</li>
-                <li>Ruth</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
+  <!-- Highlight Kegiatan -->
+<section class="highlight-section">
+  <h2>Highlight Kegiatan</h2>
+  <div class="grid-2">
+    
+    <div class="card highlight-card">
+      <img src="../assets/natal.jpg" alt="natal">
+      <div class="card-body">
+        <h4>Natal Sivitas UKRIDA</h4>
+        <p>His Birth, The Beginning of New Hope</p>
       </div>
     </div>
 
-    <!-- Highlight Kegiatan -->
-    <div class="section">
-      <h2>Highlight Kegiatan</h2>
-      <div class="row gy-4 justify-content-center">
-
-        <div class="col-md-6">
-          <div class="card hover-card">
-            <img src="../assets/natal.jpg" class="card-img-top" alt="Lomba 1">
-            <div class="card-body">
-              <h5 class="card-title">Natal Sivitas Ukrida</h5>
-              <p class="card-text">His Birth, The Beginning of New Hope</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-md-6">
-          <div class="card hover-card">
-            <img src="../assets/paskah.jpg" class="card-img-top" alt="Lomba 2">
-            <div class="card-body">
-              <h5 class="card-title">Paskah Sivitas Ukrida</h5>
-              <p class="card-text">His Rise, Our Promise of Eternal Life</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-md-6">
-          <div class="card hover-card">
-            <img src="../assets/ipmb.jpg" class="card-img-top" alt="Lomba 2">
-            <div class="card-body">
-              <h5 class="card-title">Ibadah Pembukaan Mahasiswa Baru</h5>
-              <p class="card-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-md-6">
-          <div class="card hover-card">
-            <img src="../assets/ipm.jpg" class="card-img-top" alt="Lomba 2">
-            <div class="card-body">
-              <h5 class="card-title">Ibadah PM</h5>
-              <p class="card-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-md-6">
-          <div class="card hover-card">
-            <img src="../assets/ret.jpg" class="card-img-top" alt="Lomba 2">
-            <div class="card-body">
-              <h5 class="card-title">RetReat Kesehatian PM</h5>
-              <p class="card-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-md-6">
-          <div class="card hover-card">
-            <img src="../assets/gh.jpg" class="card-img-top" alt="Lomba 2">
-            <div class="card-body">
-              <h5 class="card-title">Gathering PM</h5>
-              <p class="card-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-md-6">
-          <div class="card hover-card">
-            <img src="../assets/pd.jpg" class="card-img-top" alt="Lomba 2">
-            <div class="card-body">
-              <h5 class="card-title">Persektuan Doa</h5>
-              <p class="card-text">Sing Together, Pray Together, Find Peace, and Strengthen Faith</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-md-6">
-          <div class="card hover-card">
-            <img src="../assets/wn.jpg" class="card-img-top" alt="Lomba 2">
-            <div class="card-body">
-              <h5 class="card-title">Worship Nite</h5>
-              <p class="card-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-            </div>
-          </div>
-        </div>
-
+    <div class="card highlight-card">
+      <img src="../assets/paskah.jpg" alt="paskah">
+      <div class="card-body">
+        <h4>Paskah Sivitas UKRIDA</h4>
+        <p>His Rise, Our Promise of Eternal Life</p>
       </div>
     </div>
+
+    <div class="card highlight-card">
+      <img src="../assets/ipmb.jpg" alt="ipmb">
+      <div class="card-body">
+        <h4>Ibadah Penyambutan Mahasiswa Baru</h4>
+        <p>?????</p>
+      </div>
+    </div>
+
+    <div class="card highlight-card">
+      <img src="../assets/ipm.jpg" alt="ipm">
+      <div class="card-body">
+        <h4>Ibadah Persekutuan Mahasiswa</h4>
+        <p>???</p>
+      </div>
+    </div>
+
+    <div class="card highlight-card">
+      <img src="../assets/ret.jpg" alt="rr">
+      <div class="card-body">
+        <h4>RetReat PM</h4>
+        <p>???</p>
+      </div>
+    </div>
+
+    <div class="card highlight-card">
+      <img src="../assets/gh.jpg" alt="gth">
+      <div class="card-body">
+        <h4>Gathering PM</h4>
+        <p>????</p>
+      </div>
+    </div>
+
+    <div class="card highlight-card">
+      <img src="../assets/pd.jpg" alt="pd">
+      <div class="card-body">
+        <h4>Persekutuan Doa</h4>
+        <p>????</p>
+      </div>
+    </div>
+
+    <div class="card highlight-card">
+      <img src="../assets/wn.jpg" alt="wnpm">
+      <div class="card-body">
+        <h4>Worship Night</h4>
+        <p>????</p>
+      </div>
+    </div>
+
   </div>
+</section>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
-  <script>
-    const swiper = new Swiper(".mySwiper", {
-      effect: "coverflow",
-      grabCursor: true,
-      centeredSlides: true,
-      slidesPerView: "auto",
-      loop: true,
-      autoplay: {
-        delay: 3000,
-        disableOnInteraction: false,
-      },
-      speed: 800,
-      coverflowEffect: {
-        rotate: 30,
-        stretch: 0,
-        depth: 200,
-        modifier: 1,
-        slideShadows: true,
-      },
-      pagination: {
-        el: ".swiper-pagination",
-        clickable: true,
-      },
-      navigation: {
-        nextEl: ".swiper-button-next",
-        prevEl: ".swiper-button-prev",
-      },
-    });
-  </script>
+
+  <!-- CTA -->
+  <section class="voxa-section text-center">
+    <h2>Bergabunglah dengan Kami</h2>
+    <p class="subtitle">Ayo bergabung dan tumbuh bersama keluarga PM!</p>
+    
+    <div class="cta-links">
+      <a href="mailto:pm.ukrida@gmail.com" class="email">Email PM</a>
+      <a href="https://instagram.com/pmukrida" target="_blank" class="instagram">Instagram PM</a>
+      <a href="https://whatsapp.com/pmukrida" target="_blank" class="whatsapp">Channel whatsapp PM</a>
+    </div>
+  </section>
+
+</body>
+
