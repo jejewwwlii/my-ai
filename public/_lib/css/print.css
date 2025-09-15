@@ -1,0 +1,94 @@
+ @media print {
+    /* .break {
+        page-break-after:always;
+    } */
+    .print{
+        display: none;
+    }
+    /* .footer {
+        position: fixed;
+        bottom: 0;
+    } */
+    .header {
+        display: block !important;
+    }
+    .footer {
+        display: block !important;
+        bottom: 0 !important;
+    }
+}
+/*
+.header {
+    width: 100%;
+}
+*/
+
+.break {
+    page-break-after:always;
+}
+
+tbody .content{
+    margin-right: 2.54cm;
+    margin-left: 2.54cm;
+}
+
+@page {
+    margin: 0 0 0 0;
+    size: portrait;
+}
+/*
+body {
+    margin: 0;
+}
+/* p {
+    font-size: 2em;
+} 
+*/
+.content {
+    font-size:12pt;
+    font-family:'Times New Roman', Times, serif;
+}
+.table{
+    border: 1px solid;
+    width: 100%;
+    border-collapse: collapse;
+}
+.table th, .table td {
+    border: 1px solid;
+}
+img {
+    pointer-events: none;
+} 
+
+.header, .header-space,
+.footer, .footer-space {
+    height: 150px;
+}
+.header {
+    padding-bottom: 1cm;
+    position: fixed;
+    top: 0;
+    display: none;
+}
+.footer {
+    position: fixed;
+    bottom: 0;
+    display: none;
+}
+*, ::after, ::before {
+    box-sizing: border-box;
+}
+.table td, .table th {
+    padding: 0.75rem;
+    vertical-align: top;
+}
+.text-center {
+    text-align: center!important;
+}
+
+.font-10 {
+    font-size: 8pt !important;
+}
+.sm_padding {
+    padding: 4px !important;
+}

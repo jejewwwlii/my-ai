@@ -1,0 +1,21 @@
+{
+    "name": "pti/framework_kosongan",
+    "description": "Framework Module",
+    "type": "project",
+    "license": "ptiks ukrida",
+    "authors": [{
+        "name": "PTIKS",
+        "email": "ptiks@ukrida.ac.id"
+    }],
+    "minimum-stability": "stable",
+    "config": {
+        "platform": {
+        "php": "7.3.3"
+        }
+    },
+    "require": {
+        "firebase/php-jwt": "^5.0",
+        "cboden/ratchet": "^0.3.6",
+        "setasign/fpdf": "1.8"
+    }
+}

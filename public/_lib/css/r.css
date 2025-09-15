@@ -1,0 +1,605 @@
+/* my color pallete */
+
+.ns-light {
+	--r-text-warning: #e01a5a;
+}
+
+.ns-dark {
+	--r-text-warning: #ffc107;
+}
+
+body { padding-right: 0 !important }
+
+/* select2 invalid radius */
+.select2-selection__rendered.is-invalid, .select2-selection__rendered:invalid {
+    border: 1px solid #dc3545
+}
+
+.invalid-border {
+    border: 1px solid #dc3545;
+    padding: 10px;
+    transition: border-width 1s ease-in-out;
+}
+
+/* replace bootsrap color pallete */
+.r-text-warning {
+    color: var(--r-text-warning);
+}
+
+/* seperator */
+
+.sep {
+    border-bottom: 2px solid #555;
+    margin: 0px 20px 0px 20px;
+}
+
+.sep-yellow {
+    border-bottom: 2px solid #FFC000;
+    margin: 0px 20px 0px 20px;
+}
+
+.double-sep {
+    border-bottom: 2px solid #555;
+    min-height: 5px;
+    border-top: 2px solid #555;
+    margin: 0px 20px 0px 20px;
+}
+
+/* hide text button */
+.btn-text span{
+    max-width: 0;
+    -webkit-transition: max-width 0.7s;
+    transition: max-width 0.7s;
+    display: inline-block;
+    vertical-align: top;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.btn-text:hover span {
+    max-width: 9rem;
+}
+
+/* .small-brand-nav {
+    height: 103px;
+} */
+
+.small-img {
+    width: 194px;
+    height: 60px;
+}
+
+
+/* border for search box student exam*/
+.border-search-exam{
+    border: 2px solid #555;
+    padding-top: 20px;
+    border-radius: 10px;
+}
+
+/* btn-main variant */
+
+.btn-main-info {
+    padding: 15px 20px;
+    background-color: #1a98ad;
+    border-color: #17a2b8;
+    color: #fff;
+}
+
+.btn-main-info:hover:not([disabled]),
+.btn-main-info:focus {
+    background-color: #138496;
+    border-color: #117a8b;
+    color: #fff;
+}
+
+.btn-main-primary {
+    background-color: #0069d9;
+    border-color: #0062cc;
+    padding: 15px 20px;
+    color: #fff;
+}
+
+.btn-main-primary:hover:not([disabled]),
+.btn-main-primary:focus {
+    background-color: #0062cc;
+    border-color: #007bff;
+    color: #fff;
+}
+
+
+/* small btn-main */
+
+.btn-main-small {
+    background-color: #FFC000;
+    color: #000;
+}
+
+.btn-main-small:hover,
+.btn-main-small:focus {
+    background-color: #FFC000;
+    color: #000;
+}
+
+
+/* detail-control datatable*/
+
+td.details-control {
+    background: url('../../images/details_open.png') no-repeat center center;
+    cursor: pointer;
+}
+
+tr.details td.details-control {
+    background: url('../../images/details_close.png') no-repeat center center;
+}
+
+tr.shown .details-control {
+    background: url('../../images/details_close.png') no-repeat center center;
+}
+
+
+/* custom datatable */
+
+.modal .dataTable>thead>tr>th,
+.modal .dataTable>tbody>tr>th,
+.modal .dataTable>tfoot>tr>th,
+.modal .dataTable>thead>tr>td,
+.modal .dataTable>tbody>tr>td,
+.modal .dataTable>tfoot>tr>td {
+    padding: 12px 8px;
+    vertical-align: middle;
+    height: auto;
+    border-color: #282828;
+    color: #000000;
+}
+
+table.dataTable tr.dtrg-group td {
+    background-color: #e0e0e0
+}
+
+table.dataTable tr.dtrg-group.dtrg-level-0 td {
+    font-weight: bold
+}
+
+table.dataTable tr.dtrg-group.dtrg-level-1 td,
+table.dataTable tr.dtrg-group.dtrg-level-2 td {
+    background-color: #f0f0f0;
+    padding-top: 0.25em;
+    padding-bottom: 0.25em;
+    padding-left: 2em;
+    font-size: 0.9em
+}
+
+table.dataTable tr.dtrg-group.dtrg-level-2 td {
+    background-color: #f3f3f3
+}
+
+
+/* xl modal */
+
+@media (min-width: 768px) {
+    .modal-xl {
+        width: 90%;
+        max-width: 20000px;
+    }
+}
+
+.modal-right-divider {
+    border-right: solid 1px;
+}
+
+.form-control:disabled,
+.form-control[readonly] {
+    background-color: #a9a9a9 !important;
+}
+
+.group-datatable-col-span {
+    text-align: center;
+    background-color: #6b6b6b;
+}
+
+.panel {
+    border: 1px solid;
+}
+
+.panel-head-DragDrop {
+    background-color: #171414;
+    position: sticky;
+    top: 165px;
+}
+
+.sort-card {
+    background-color: #b9bbbe;
+    border-bottom-right-radius: .25rem;
+    border-bottom-left-radius: .25rem;
+    position: relative;
+    display: block;
+    padding: .75rem 1.25rem;
+    border: 1px solid rgba(0, 0, 0, .125);
+    color: #C9CCCE;
+    text-align: inherit;
+    border-radius: 5px;
+}
+
+.sort-card label {
+    color: #000;
+}
+
+.table-full-width, .dataTables_scrollHeadInner{
+    width: 100% !important;
+}
+
+
+th.dt-center,
+td.dt-center {
+    text-align: center;
+}
+
+th.dt-right,
+td.dt-right {
+    text-align: right;
+}
+
+th.dt-left,
+td.dt-left {
+    text-align: left;
+}
+
+.datetimepicker-input:read-only {
+    background-color: #fff !important;
+}
+
+.datetimepicker-input:disabled {
+    background-color: #a9a9a9 !important;
+}
+
+
+/* disabled color */
+
+.bootstrap-datetimepicker-widget table td.disabled,
+.bootstrap-datetimepicker-widget table td.disabled:hover {
+    background: none;
+    color: #b0b0b0 !important;
+    cursor: not-allowed;
+}
+
+/* Select2 */
+/* remove selected multiple select2 option */
+
+.select2-results__option[aria-selected=true] {
+    display: none;
+}
+
+/* add color on disabled option select2 */
+/* 
+.select2-container--default .select2-results__option[aria-disabled=true] {
+    color: #7c7c7c;
+    background-color: #b3b3b3;
+}*/
+
+.select2-results__options .select2-results__option[aria-disabled=true]:hover {
+    cursor: not-allowed;
+} 
+
+
+/* selected row datatable */
+
+table.dataTable tbody>tr.selected {
+    background-color: #457eaf;
+}
+
+
+/* loading animation */
+
+@-webkit-keyframes spinner-border {
+    to {
+        -webkit-transform: rotate(360deg);
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes spinner-border {
+    to {
+        -webkit-transform: rotate(360deg);
+        transform: rotate(360deg);
+    }
+}
+
+.spinner-border {
+    display: inline-block;
+    width: 2rem;
+    height: 2rem;
+    vertical-align: text-bottom;
+    border: 0.25em solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    -webkit-animation: spinner-border .75s linear infinite;
+    animation: spinner-border .75s linear infinite;
+}
+
+
+/* transition global*/
+
+.transition {
+    transition: all 1000ms ease;
+}
+
+
+/* fade in transition */
+
+.fade-in-transition {
+    -webkit-animation: 0.7s ease 0s normal forwards 1 fadein;
+    animation: 0.7s ease 0s normal forwards 1 fadein;
+}
+
+@keyframes fadein {
+    0% {
+        opacity: 0;
+    }
+
+    66% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+@-webkit-keyframes fadein {
+    0% {
+        opacity: 0;
+    }
+
+    66% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+
+/* select2 disabled state color  */
+
+.select2-container--default.select2-container--disabled .select2-selection--multiple {
+    background-color: #a9a9a9;
+    cursor: default;
+}
+
+
+/* label form use pointer */
+
+.form-check-label {
+    cursor: pointer;
+}
+
+
+/* end custom css */
+
+.fixCreateCard {
+    position: fixed;
+    width: 20%;
+}
+
+
+/* Datatable Grouping CSS */
+
+.table-group {
+    background-color: gray;
+    text-align: center;
+}
+
+.bg-card-dark-ukrida {
+    background-color: rgb(102, 102, 102);
+    border-radius: 6px;
+}
+
+.tooltip {
+    z-index: 7;
+}
+
+/* CK-Editor */
+.ck-editor__editable_inline {
+    min-height: 200px;
+}
+
+/* disabled button */
+.btn:disabled {
+    cursor: not-allowed;
+}
+
+/* tempus dominus remove css button */
+.timepicker-picker .table-condensed .btn{
+    box-shadow: none;
+
+}
+
+/* tempus dominus z index */
+.bootstrap-datetimepicker-widget.dropdown-menu {
+    z-index: 9999999 !important;
+}
+
+/* qr video */
+
+.qr-scan{
+    height: auto;
+}
+
+/* responsive */
+
+@media screen and (max-width: 320px) {
+    .qr-scan{
+        max-width: 200px;
+    }
+}
+
+@media screen and (min-width: 375px) {
+    .qr-scan{
+        max-width: 265px;
+    }
+}
+
+@media screen and (min-width: 425px) {
+    .qr-scan{
+        max-width: 315px;
+    }
+}
+
+@media screen and (max-width: 425px) {
+    #wrapper.toggled #page-content-wrapper {
+        display: none;
+        transition: all 0.5s ease;
+    }
+    #wrapper.toggled .breadcrumb {
+        display: none;
+        transition: all 0.5s ease;
+    }
+    #wrapper.toggled .dropdown{
+        display: none;
+        transition: all 0.5s ease;
+    }
+    #wrapper.toggled #sidebar-wrapper {
+        width: 425px !important;
+    }
+    #wrapper.toggled  .sidebar-nav {
+        width: 425px !important;
+    }
+}
+
+.btn-right{
+    text-align: center;
+}
+
+@media screen and (min-width: 768px) {
+    .qr-scan{
+        max-width: 410px;
+    }
+}
+
+@media screen and (min-width: 1024px) {
+    .qr-scan{
+        max-width: 305px;
+    }
+}
+
+@media screen and (min-width: 1440px) {
+    .qr-scan{
+        max-width: 500px;
+    }
+}
+
+@media screen and (min-width: 768px) {
+    .ticket-info{
+        text-align: right;
+    }
+    .btn-right{
+        text-align: right;
+        margin-top: auto;
+    }
+    .msg-list{
+        padding-right: 20px;
+        max-height: 600px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .msg-list{
+        padding-right: 0px;
+        max-height: max-content;
+    }
+}
+
+@media screen and (min-width: 375px) {
+    .ticket-card-date{
+        text-align: right;
+    }
+}
+
+/* disabled form control */
+.form-control:disabled {
+    cursor: not-allowed;
+}
+
+.custom-control-input:disabled~.custom-control-label {
+    cursor: not-allowed;
+}
+
+/* text-red */
+.current-registrant-posittion-info{
+    color: #c30000;
+    text-align: right;
+    font-size: 0.8rem;
+}
+
+.info-current-registrant{
+    font-size: 0.8rem;
+    text-align: right;
+}
+
+.msg-list{
+    overflow-x: hidden;
+    overflow-y: scroll;
+}
+
+.warning-diff{
+    background-color: #ffe38b;
+}
+
+.ck.ck-editor {
+    color: #000 !important;
+}
+
+.btn-main-success {
+    color: #fff;
+    background-color: #28a745;
+    border-color: #28a745;
+    padding: 15px 20px;
+}
+
+.btn-main-success:hover:not([disabled]),
+.btn-main-success:focus {
+    color: #fff;
+    background-color: #218838;
+    border-color: #1e7e34;
+}
+
+.btn-main-danger {
+    color: #fff;
+    background-color: #dc3545;
+    border-color: #dc3545;
+    padding: 15px 20px;
+}
+
+.btn-main-danger:hover:not([disabled]),
+.btn-main-danger:focus {
+    background-color: #c82333;
+    border-color: #bd2130;
+    color: #fff;
+}
+
+/* border-left */
+.border-left-blue{
+    border-left: 7px solid #0067ac;
+    padding: 0px 10px;
+}
+
+/* custom checkbox background color */
+.custom-control-label::before{
+    background-color: #8caef3
+
+}
+
+/* custom checkbox background color */
+@media only screen and (min-width : 992px) {
+    .border-right-md{
+        border-right: 1px solid #000;
+    }
+}
+
+.scroller-student-archive{
+    max-height: 750px;
+    overflow-y: scroll; 
+    /* overflow-y: none;  */
+}

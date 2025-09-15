@@ -1,0 +1,13 @@
+/* modal xxl */
+
+@media (min-width: 768px) {
+    .modal-xxl {
+        width: 95%;
+        max-width: 2000px;
+    }
+}
+
+/* Full Calendar Custon */
+.fc-daygrid-dot-event {
+    align-items: baseline !important;
+}

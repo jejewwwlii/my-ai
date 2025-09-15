@@ -1,0 +1,68 @@
+
+.ns-light {
+
+    --ns-gb-1: #c4c9d2;	/* used for ns group box */
+	--ns-gb-2: #EBF5F7;	/* used for ns group box */
+	--ns-gb-3: #ef3e4e;	/* used for ns group box */
+	--ns-gb-4: #2a921e;	/* used for ns group box */
+	--ns-gb-5: #E1C340;	/* used for ns group box */
+	--ns-gb-6: #3491c7;	/* used for ns group box */
+	--ns-gb-7: #4c4b4b;	/* used for ns group box */
+	--ns-gb-8: #8d8e8e;	/* used for ns group box */
+
+    --nss-red:		#ef3e4e; /* default red color for ns style */
+	--nss-green:	#2a921e; /* default green color for ns style */
+	--nss-blue:		#3491c7; /* default blue color for ns style */
+	--nss-yellow: 	#E1C340; /* default yellow color for ns style */
+	--nss-purple:	#85188c; /* default purple color for ns style */
+	--nss-brown:	#9c3c18; /* default brown color for ns style */
+	--nss-pink:		#ff4671; /* default pink color for ns style */
+}
+
+.ns-dark {
+
+    --ns-gb-1: #6a6e71;	/* used for ns group box */
+	--ns-gb-2: #363636;	/* used for ns group box */
+	--ns-gb-3: #ff808c;	/* used for ns group box */
+	--ns-gb-4: #80ff95;	/* used for ns group box */
+	--ns-gb-5: #fff580;	/* used for ns group box */
+	--ns-gb-6: #80d0ff;	/* used for ns group box */
+	--ns-gb-7: #ffffff;	/* used for ns group box */
+	--ns-gb-8: #b1b1b1;	/* used for ns group box */
+    
+    --nss-red:		#ff808c; /* default red color for ns style */
+	--nss-green:	#80ff95; /* default green color for ns style */
+	--nss-blue:		#80d0ff; /* default blue color for ns style */
+	--nss-yellow: 	#fff580; /* default yellow color for ns style */
+	--nss-purple:	#d5a1d8; /* default purple color for ns style */
+	--nss-brown:	#d67652; /* default brown color for ns style */
+	--nss-pink:		#ff4671; /* default pink color for ns style */
+}
+
+.ns-text-red {
+	color: var(--nss-red);
+}
+
+.ns-text-green {
+	color: var(--nss-green);
+}
+
+.ns-text-blue {
+	color: var(--nss-blue);
+}
+
+.ns-text-yellow {
+	color: var(--nss-yellow);
+}
+
+.ns-text-purple {
+	color: var(--nss-purple);
+}
+
+.ns-text-brown {
+	color: var(--nss-brown);
+}
+
+.ns-text-pink {
+	color: var(--nss-pink);
+}

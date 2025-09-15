@@ -1,0 +1,27 @@
+{
+    "name": "sisfo",
+    "version": "1.0.0",
+    "description": "SISTEM INFORMASI UKRIDA",
+    "main": "generate-sw.js",
+    "scripts": {
+        "test": "node generate-sw.js"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://gitlab.com/pti_ukrida/sisfo.git"
+    },
+    "keywords": [
+        "SISFO",
+        "SISTEM",
+        "INFORMASI"
+    ],
+    "author": "PTIKS",
+    "license": "ISC",
+    "bugs": {
+        "url": "https://gitlab.com/pti_ukrida/sisfo/issues"
+    },
+    "homepage": "https://gitlab.com/pti_ukrida/sisfo#readme",
+    "dependencies": {
+        "workbox-build": "^4.3.1"
+    }
+}
