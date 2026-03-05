@@ -60,5 +60,11 @@ class User extends CI_Controller {
         $this->view('_user_framework/footer');
     }
 
+    public function retreat() {
+        $this->view('_user_framework/header');
+        $this->view('user/retreat');
+        $this->view('_user_framework/footer');
+    }
+
    
 }

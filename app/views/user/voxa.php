@@ -5,174 +5,271 @@
     <p>Vox Aurumque Ukrida</p>
   </section>
 
- <!-- Tentang VOXA + Galeri -->
-<section class="voxa-section">
-  <h2>Tentang VOXA</h2>
-  <p>
-    <strong>Vox Aurumque Ukrida</strong> adalah salah satu Unit Kegiatan Mahasiswa Paduan Suara. 
-    Arti nama Voxa adalah <em>Suara Emas</em>. Voxa hadir sebagai wadah untuk mengembangkan talenta vokal mahasiswa 
-    dalam suasana yang profesional dan penuh kekeluargaan.
-  </p>
+  <!-- Tentang VOXA -->
+  <section class="vx-section about-voxa">
+    <div class="vx-container narrow">
 
-  <!-- <section class="gallery">
-    <div class="gallery-grid">
-      <img src="../assets/voxa1.jpg" alt="Galeri 1" onclick="openLightbox(this)">
-      <img src="../assets/voxa2.jpg" alt="Galeri 2" onclick="openLightbox(this)">
-      <img src="../assets/voxa3.jpg" alt="Galeri 3" onclick="openLightbox(this)">
-      <img src="../assets/voxa4.jpg" alt="Galeri 4" onclick="openLightbox(this)">
-      <img src="../assets/voxa5.jpg" alt="Galeri 5" onclick="openLightbox(this)">
-      <img src="../assets/voxa6.jpg" alt="Galeri 6" onclick="openLightbox(this)">
-    </div>
-  </section> -->
-
-  <!-- Lightbox -->
-  <!-- <div id="lightbox" class="lightbox" onclick="closeLightbox()">
-    <img id="lightbox-img" alt="Preview">
-  </div> -->
-
-
-
-  <!-- Visi Misi -->
-  <section class="voxa-section">
-    <h2>Visi & Misi</h2>
-    <div class="voxa-grid-2">
-      <div class="voxa-card text-center">
-        <i class="fas fa-heart fa-2x text-primary mb-3"></i>
-        <h4>Visi</h4>
-        <p>
-          Menjadikan UKM Voxa sebagai wadah berkembangnya talenta vokal yang harmonis, profesional, 
-          dan mampu membawa kebanggaan bagi kampus di tingkat nasional maupun internasional.
-        </p>
+      <!-- Carousel 3D -->
+      <div class="vx-carousel">
+        <div class="vx-carousel-track">
+          <img src="../assets/voxa1.jpg" alt="Voxa 1">
+          <img src="../assets/voxa2.jpg" alt="Voxa 2">
+          <img src="../assets/voxa3.jpg" alt="Voxa 3">
+          <img src="../assets/voxa4.jpg" alt="Voxa 4">
+        </div>
       </div>
 
-      <div class="voxa-card text-center">
-        <i class="fas fa-bullseye fa-2x text-primary mb-3"></i>
-        <h4>Misi</h4>
-        <ul>
-          <li>Meningkatkan kualitas vokal dan musikalitas melalui pelatihan rutin & workshop.</li>
-          <li>Membangun kebersamaan dan solidaritas dalam tim.</li>
-          <li>Mengikuti serta mengadakan kompetisi dan konser.</li>
-          <li>Berkolaborasi dengan pihak internal maupun eksternal kampus.</li>
-        </ul>
+      <p>
+        <strong>Vox Aurumque Ukrida</strong> adalah Unit Kegiatan Mahasiswa Paduan Suara yang menjadi wadah pengembangan
+        talenta vokal mahasiswa dengan suasana profesional dan kekeluargaan.  
+        Nama <em>Voxa</em> berarti <em>Suara Emas</em>, yang melambangkan harmoni, semangat, dan keindahan dalam berkarya.
+      </p>
+    </div>
+  </section>
+
+  <!-- Visi & Misi -->
+  <section class="vx-section light">
+    <div class="vx-container">
+      <h2>Visi & Misi</h2>
+      <div class="vx-grid-2">
+        <div class="vx-card">
+          <h3>Visi</h3>
+          <p>
+            Menjadikan Voxa sebagai wadah berkembangnya talenta vokal yang harmonis, profesional, dan membawa kebanggaan bagi kampus di tingkat nasional maupun internasional.
+          </p>
+        </div>
+        <div class="vx-card">
+          <h3>Misi</h3>
+          <ul>
+            <li>Meningkatkan kualitas vokal dan musikalitas melalui pelatihan dan workshop rutin.</li>
+            <li>Menumbuhkan kebersamaan dan solidaritas antar anggota.</li>
+            <li>Berpartisipasi aktif dalam kompetisi dan konser paduan suara.</li>
+            <li>Menjalin kolaborasi dengan pihak internal maupun eksternal kampus.</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- Kepengurusan -->
-<section class="voxa-section">
-  <h2>Kepengurusan</h2>
-  <div class="voxa-grid-3">
+  <section class="vx-section team-section">
+    <div class="vx-container">
+      <h2>Kepengurusan VOXA</h2>
 
-    <div class="voxa-card text-center">
-      <img src="../assets/ketua.jpg" alt="Risman F Sianipar" class="profile-img">
-      <h3>Risman F Sianipar</h3>
-      <h4>Ketua</h4>
-      <p>Memimpin seluruh kegiatan organisasi dan koordinasi program</p>
+      <!-- ====== DIVISI BPH ====== -->
+      <div class="vx-division-card">
+        <h3>BPH</h3>
+        <div class="vx-grid-3">
+          <div class="vx-profile-card">
+            <img src="../assets/vx-ketua.jpg" alt="Risman F Sianipar">
+            <div class="vx-profile-info">
+              <h4>Risman F Sianipar</h4>
+              <span>Ketua</span>
+            </div>
+          </div>
+
+          <div class="vx-profile-card">
+            <img src="../assets/vx-wk.jpg" alt="Dorothea O Ndraha">
+            <div class="vx-profile-info">
+              <h4>Dorothea O Ndraha</h4>
+              <span>Wakil Ketua</span>
+            </div>
+          </div>
+
+          <div class="vx-profile-card">
+            <img src="../assets/vx-sek.jpg" alt="Trifeyna A Lase">
+            <div class="vx-profile-info">
+              <h4>Trifeyna A Lase</h4>
+              <span>Sekretaris</span>
+            </div>
+          </div>
+
+          <div class="vx-profile-card">
+            <img src="../assets/vx-ben.jpg" alt="Michelle Lie">
+            <div class="vx-profile-info">
+              <h4>Michelle Lie</h4>
+              <span>Bendahara</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====== DIVISI CONTENT CREATOR ====== -->
+      <div class="vx-division-card">
+        <h3>Divisi Content Creator</h3>
+        <div class="vx-grid-3">
+          <div class="vx-profile-card">
+            <img src="../assets/vx-cc1.jpg" alt="Friskila Claudia Arloy">
+            <div class="vx-profile-info">
+              <h4>Friskila Claudia Arloy</h4>
+              <span>Koordinator</span>
+            </div>
+          </div>
+
+          <div class="vx-profile-card">
+            <img src="../assets/vx-cc2.jpg" alt="Septian Dwi Putra Hadi">
+            <div class="vx-profile-info">
+              <h4>Septian Dwi Putra Hadi</h4>
+              <span>Anggota</span>
+            </div>
+          </div>
+
+          <div class="vx-profile-card">
+            <img src="../assets/vx-cc3.jpg" alt="Agnes Agatha Mongdong">
+            <div class="vx-profile-info">
+              <h4>Agnes Agatha Mongdong</h4>
+              <span>Anggota</span>
+            </div>
+          </div>
+
+          <div class="vx-profile-card">
+            <img src="../assets/vx-cc4.jpg" alt="Chariselman Esky Lungan">
+            <div class="vx-profile-info">
+              <h4>Chariselman Esky Lungan</h4>
+              <span>Anggota</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====== DIVISI ARTISTIK ====== -->
+      <div class="vx-division-card">
+        <h3>Divisi Artistik</h3>
+        <div class="vx-grid-3">
+          <div class="vx-profile-card">
+            <img src="../assets/vx-ar1.jpg" alt="Theodora Frarin Margi Siwi">
+            <div class="vx-profile-info">
+              <h4>Theodora Frarin Margi Siwi</h4>
+              <span>Koordinator</span>
+            </div>
+          </div>
+
+          <div class="vx-profile-card">
+            <img src="../assets/vx-ar2.jpg" alt="Audina Boru Nainggolan">
+            <div class="vx-profile-info">
+              <h4>Audina Boru Nainggolan</h4>
+              <span>Anggota</span>
+            </div>
+          </div>
+
+          <div class="vx-profile-card">
+            <img src="../assets/vx-ar3.jpg" alt="Yulroiman Sidabalok">
+            <div class="vx-profile-info">
+              <h4>Yulroiman Sidabalok</h4>
+              <span>Anggota</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====== DIVISI KEPELATIHAN ====== -->
+      <div class="vx-division-card">
+        <h3>Divisi Kepelatihan</h3>
+        <div class="vx-grid-3">
+          <div class="vx-profile-card">
+            <img src="../assets/vx-kep1.jpg" alt="Geovano Yansen Jas">
+            <div class="vx-profile-info">
+              <h4>Geovano Yansen Jas</h4>
+              <span>Koordinator</span>
+            </div>
+          </div>
+
+          <div class="vx-profile-card">
+            <img src="../assets/vx-kep2.jpg" alt="Beretta Christavia Rumkabu">
+            <div class="vx-profile-info">
+              <h4>Beretta Christavia Rumkabu</h4>
+              <span>Anggota</span>
+            </div>
+          </div>
+
+          <div class="vx-profile-card">
+            <img src="../assets/vx-kep3.jpg" alt="Johana Margrit Karubaba">
+            <div class="vx-profile-info">
+              <h4>Johana Margrit Karubaba</h4>
+              <span>Anggota</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
     </div>
+  </section>
 
-    <div class="voxa-card text-center">
-      <img src="../assets/wakil.jpg" alt="Dorothea O Ndraha" class="profile-img">
-      <h3>Dorothea O Ndraha</h3>
-      <h4>Wakil Ketua</h4>
-      <p>Mendampingi ketua dalam pelaksanaan kegiatan organisasi</p>
-    </div>
+  <!-- Prestasi & Kegiatan -->
+  <section class="vx-section light">
+    <div class="vx-container">
+      <h2>Prestasi & Kegiatan</h2>
+      <div class="vx-grid-3">
 
-    <div class="voxa-card text-center">
-      <img src="../assets/sekre.jpg" alt="Trifeyna A Lase" class="profile-img">
-      <h3>Trifeyna A Lase</h3>
-      <h4>Sekretaris</h4>
-      <p>Mengelola administrasi, notulensi, dan arsip organisasi</p>
-    </div>
+        <div class="vx-event-card">
+          <img src="../assets/voxa3.jpg" alt="Jakarta Youth Choir">
+          <h4>Jakarta Youth Choir</h4>
+          <p>Voxa berhasil meraih <strong>medali emas</strong> dalam ajang <em>Jakarta Youth Choir National Championship</em>, menunjukkan dedikasi dan kualitas vokal terbaik di tingkat nasional.</p>
+        </div>
 
-    <div class="voxa-card text-center">
-      <img src="../assets/ben.jpg" alt="Michelle Lie" class="profile-img">
-      <h3>Michelle Lie</h3>
-      <h4>Bendahara</h4>
-      <p>Mengelola keuangan organisasi dengan transparan dan akuntabel</p>
-    </div>
+        <div class="vx-event-card">
+          <img src="../assets/voxa1.jpg" alt="Pesparawi Provinsi 2024">
+          <h4>Pesparawi Provinsi 2024</h4>
+          <p>Pada ajang <em>Pesparawi Provinsi 2024</em> yang diadakan di Penabur International Jakarta, Voxa sukses meraih <strong>Juara 3</strong> berkat harmoni suara dan semangat pelayanan yang luar biasa.</p>
+        </div>
 
-  </div>
-</section>
+        <div class="vx-event-card">
+          <img src="../assets/voxa8.jpg" alt="Natal Sivitas Ukrida">
+          <h4>Natal Sivitas Ukrida</h4>
+          <p>Dalam perayaan <em>Natal Sivitas Ukrida</em>, Voxa turut ambil bagian dengan mempersembahkan penampilan spesial yang membawa suasana penuh sukacita dan kehangatan Natal.</p>
+        </div>
 
-  <!-- Highlight Prestasi & Kegiatan -->
-<section class="section highlight-section">
-  <h2>Highlight Prestasi & Kegiatan</h2>
-  <div class="grid-2">
-    
-    <div class="card highlight-card">
-      <img src="../assets/voxa3.jpg" alt="Jakarta Youth Choir">
-      <div class="card-body">
-        <h4>Jakarta Youth Choir</h4>
-        <p>Voxa Ukrida meraih medali emas pada kompetisi JNC.</p>
+        <div class="vx-event-card">
+          <img src="../assets/vx-paskah.jpg" alt="Paskah Sivitas Ukrida">
+          <h4>Paskah Sivitas Ukrida</h4>
+          <p>Pada momen <em>Paskah Sivitas Ukrida</em>, Voxa mempersembahkan lagu-lagu rohani penuh makna yang mengingatkan jemaat akan kasih dan pengorbanan Kristus.</p>
+        </div>
+
       </div>
     </div>
-
-    <div class="card highlight-card">
-      <img src="../assets/voxa1.jpg" alt="Pesparawi Provinsi 2024">
-      <div class="card-body">
-        <h4>Pesparawi Provinsi 2024</h4>
-        <p>Voxa mengukir prestasi dengan meraih Juara 3 di Penabur International Jakarta.</p>
-      </div>
-    </div>
-
-    <div class="card highlight-card">
-      <img src="../assets/voxa2.jpg" alt="Paskah Sivitas Ukrida">
-      <div class="card-body">
-        <h4>Paskah Sivitas Ukrida</h4>
-        <p>Voxa ikut memeriahkan perayaan Paskah Sivitas Ukrida dengan penampilan spesial.</p>
-      </div>
-    </div>
-
-    <div class="card highlight-card">
-      <img src="../assets/voxa8.jpg" alt="Natal Sivitas Ukrida">
-      <div class="card-body">
-        <h4>Natal Sivitas Ukrida</h4>
-        <p>Voxa menampilkan pujian khusus dalam perayaan Natal Sivitas Ukrida.</p>
-      </div>
-    </div>
-
-    <div class="card highlight-card">
-      <img src="../assets/voxa5.jpg" alt="Wisuda Ukrida">
-      <div class="card-body">
-        <h4>Wisuda Ukrida</h4>
-        <p>Voxa tampil dua kali setiap tahun pada acara Wisuda Ukrida dengan penuh khidmat.</p>
-      </div>
-    </div>
-
-    <div class="card highlight-card">
-      <img src="../assets/voxa7.jpg" alt="Kegiatan Gereja">
-      <div class="card-body">
-        <h4>Kegiatan Gereja</h4>
-        <p>Voxa turut serta melayani melalui paduan suara di berbagai kegiatan gereja.</p>
-      </div>
-    </div>
-
-  </div>
-</section>
-
+  </section>
 
   <!-- CTA -->
-  <section class="voxa-section text-center">
-    <h2>Bergabunglah dengan Kami</h2>
-    <p class="subtitle">Ayo bergabung dan tumbuh bersama keluarga VOXA!</p>
-    
-    <div class="cta-links">
-      <a href="mailto:voxa.ukrida@gmail.com" class="email">✉️ Email VOXA</a>
-      <a href="https://instagram.com/voxa.ukrida" target="_blank" class="instagram">📷 Instagram VOXA</a>
+  <section class="vx-section join-voxa">
+    <div class="vx-container center">
+      <h2>Bergabung Bersama Kami</h2>
+      <p class="subtitle">✨ Mari tumbuh dan bernyanyi bersama keluarga besar <strong>VOXA UKRIDA</strong>! ✨</p>
+
+      <div class="vx-links">
+        <a href="mailto:voxa.ukrida@gmail.com" class="vx-btn vx-btn-email">
+          <i class="fas fa-envelope"></i> Email VOXA
+        </a>
+        <a href="https://instagram.com/voxa.ukrida" target="_blank" class="vx-btn vx-btn-ig">
+          <i class="fab fa-instagram"></i> Instagram VOXA
+        </a>
+      </div>
     </div>
   </section>
 
 </body>
 
+<script>
+  const track = document.querySelector(".vx-carousel-track");
+  const slides = Array.from(track.children);
+  let index = 0;
 
+  function updateCarousel() {
+    slides.forEach((img, i) => img.classList.remove("active"));
+    slides[index].classList.add("active");
 
-  <script>
-    function openLightbox(img) {
-      document.getElementById("lightbox").style.display = "flex";
-      document.getElementById("lightbox-img").src = img.src;
-    }
+    // geser posisi track supaya gambar tengah benar-benar di tengah
+    const offset = (track.clientWidth / 2) - (slides[index].clientWidth / 2);
+    track.style.transform = `translateX(${offset - index * (slides[index].clientWidth + 20)}px)`;
+  }
 
-    function closeLightbox() {
-      document.getElementById("lightbox").style.display = "none";
-    }
-  </script>
+  function nextSlide() {
+    index = (index + 1) % slides.length;
+    updateCarousel();
+  }
+
+  // jalan otomatis setiap 4 detik
+  setInterval(nextSlide, 4000);
+
+  updateCarousel();
+</script>
+

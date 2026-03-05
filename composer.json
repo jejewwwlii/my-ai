@@ -16,6 +16,9 @@
     "require": {
         "firebase/php-jwt": "^5.0",
         "cboden/ratchet": "^0.3.6",
-        "setasign/fpdf": "1.8"
+        "setasign/fpdf": "1.8",
+        "google/apiclient": "2.10.1",
+        "aferrandini/phpqrcode": "^1.0",
+        "phpoffice/phpspreadsheet": "1.21"
     }
 }

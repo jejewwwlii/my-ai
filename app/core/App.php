@@ -10,6 +10,10 @@ class App {
     public function __construct(){
         $url = $this->parseURL();
 
+        // echo "<pre>";
+        // print_r($url);
+        // die();
+
         // //Check TOKEN ACCESS
 
         // $token = $this->checkJWT();
@@ -21,10 +25,19 @@ class App {
         //folder
         if (isset($url[0])) {
             if (is_dir('../app/controllers/'.$url[0])) {
+                // kalau memang dia folder valid
                 $this->folder = $url[0];
                 unset($url[0]);
-            }else{
-                Controller::Err404();
+            } else {
+                // cek apakah file controller-nya ada di folder admin
+                $possibleAdmin = '../app/controllers/admin/' . $url[0] . '.php';
+                if (file_exists($possibleAdmin)) {
+                    $this->folder = 'admin';
+                    $this->controller = $url[0];
+                    unset($url[0]);
+                } else {
+                    Controller::Err404();
+                }
             }
         }
 
@@ -48,8 +61,15 @@ class App {
                 Controller::Err404();
             }
         }
-        require '../app/controllers/'.$this->folder.'/'.$this->controller.'.php';
+
+        $controllerPath = '../app/controllers/'.$this->folder.'/'.$this->controller.'.php';
+        if (!file_exists($controllerPath)) {
+            Controller::Err404();
+        }
+        require $controllerPath;
         $this->controller = new $this->controller;
+        // require '../app/controllers/'.$this->folder.'/'.$this->controller.'.php';
+        // $this->controller = new $this->controller;
 
 
         //method
@@ -72,14 +92,26 @@ class App {
         echo $this->controller;
     }
     
+    // public function parseURL(){
+    //     if (isset($_SERVER['PATH_INFO'])) {
+    //         $url = substr($_SERVER['PATH_INFO'], 1);
+    //         $url = rtrim($url,'/');
+    //         $url = filter_var($url, FILTER_SANITIZE_URL);
+    //         $url = explode('/',$url);
+    //         return $url;
+    //     }
+    // }
+
     public function parseURL(){
-        if (isset($_SERVER['PATH_INFO'])) {
-            $url = substr($_SERVER['PATH_INFO'], 1);
-            $url = rtrim($url,'/');
+
+        if (isset($_GET['url'])) {
+            $url = rtrim($_GET['url'], '/');
             $url = filter_var($url, FILTER_SANITIZE_URL);
-            $url = explode('/',$url);
+            $url = explode('/', $url);
             return $url;
         }
+
+        return [];
     }
 
     public function checkJWT(){

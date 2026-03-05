@@ -1,5 +1,7 @@
 <?php
 
+require_once __DIR__ . '/Database.php';
+
 class MyQuery{
     private $db;
     private $sql;
@@ -416,6 +418,8 @@ class MyQuery{
             }
             $result = $this->db->result();
             return $result;
+            // return $this->db->execute();
+
         }
     }
 
@@ -478,7 +482,30 @@ class MyQuery{
             }
         }
     }
-    
+    public function runDirectQuery($sql, $params = []) {
+        $this->db->query($sql); 
+
+        // Bind parameter kalau ada
+        if (!empty($params)) {
+            foreach ($params as $key => $value) {
+                error_log("BIND: $key => $value");
+                $this->db->bind($key, $value);
+            }
+        }
+
+        $this->db->execute(); 
+
+        // Langsung ambil data pakai fetchAll (tanpa execute ulang)
+        $data = $this->db->fetchAll(); 
+
+        error_log("HASIL QUERY: " . print_r($data, true));
+        return $data;
+    }
+    public function runExecuteQuery($sql, $params = []) {
+        $this->db->query($sql); // Mempersiapkan query
+        return $this->db->execute($params); // Mengembalikan jumlah baris yang terpengaruh
+    }
+
     public function __destruct(){
         $this->db = null;
     }
@@ -494,11 +521,16 @@ class MyQuery{
         return $stmt->execute();
     }
 
-
     public function getRow($sql, $params = []) {
         $stmt = $this->db->prepare($sql);
         $stmt->execute($params);
         return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+
+    public function getAllRows($sql, $params = []) {
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute($params);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC); 
     }
 
 }

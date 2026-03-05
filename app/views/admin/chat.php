@@ -1,65 +1,96 @@
 <div id="page-content-wrapper">
     <div class="container-fluid">
-        <div class="row mb-4 text-center">
-            <div class="col-md-6 col-lg-6">
-                <div class="panel-card stats-card">
+        
+        <div class="row mb-4">
+            <div class="col-md-6 mb-3">
+                <div class="panel-card stats-card text-center">
                     <h4>Total Messages</h4>
                     <h2><?= $total_messages ?? 0; ?></h2>
                 </div>
             </div>
-            <div class="col-md-6 col-lg-6">
-                <div class="panel-card stats-card">
+            <div class="col-md-6 mb-3">
+                <div class="panel-card stats-card text-center">
                     <h4>Unread Messages</h4>
                     <h2><?= $unread_messages ?? 0; ?></h2>
                 </div>
             </div>
         </div>
 
-        <div class="row chat-section">
-            <div class="col-md-4 chat-list">
-                <div class="panel-card">
-                    <h5 class="card-header">Daftar Percakapan</h5>
-                    <ul class="list-group list-group-flush" id="chat-list-container">
-                        <?php
-                        // Logika untuk menangani hasil query yang tidak konsisten dari MyQuery
-                        if (!empty($chat_list) && isset($chat_list['id'])) {
-                            $chat_list = [$chat_list]; // Bungkus baris tunggal menjadi sebuah daftar
-                        }
-                        ?>
+        <div class="row">
+            <div class="col-12">
+                <div class="ac-container">
+                    <div class="ac-list-panel">
 
-                        <?php if (empty($chat_list)): ?>
-                            <li class="list-group-item">Tidak ada chat.</li>
-                        <?php else: ?>
-                            <?php foreach ($chat_list as $chat): ?>
-                                <?php
+                        <div class="ac-top-actions">
+                            <select id="chat-search-select" class="form-control"></select>
+                        </div>
+
+                        <div class="ac-list-header">
+                            <h5>Percakapan Pengguna</h5>
+                        </div>
+                        <div class="ac-list-body" id="chat-list-container">
+                            <?php
+                                if (!empty($chat_list) && !isset($chat_list[0])) {
+                                    $chat_list = [$chat_list];
+                                }
+                            ?>
+                            <?php if (empty($chat_list)): ?>
+                                <div class="ac-no-chats">Tidak ada percakapan.</div>
+                            <?php else: ?>
+                                <?php foreach ($chat_list as $chat): 
                                     $userName = ($chat['sender'] !== 'Admin') ? $chat['sender'] : $chat['recipient'];
                                 ?>
-                                <li class="list-group-item chat-item" data-username="<?= htmlspecialchars($userName); ?>" style="cursor:pointer;">
-                                    <strong><?= htmlspecialchars($userName); ?></strong>
-                                    <p class="mb-0 text-muted"><?= substr(htmlspecialchars($chat['message']), 0, 30); ?>...</p>
-                                    <small class="text-muted float-right"><?= date('H:i', strtotime($chat['timestamp'])); ?></small>
-                                </li>
-                            <?php endforeach; ?>
-                        <?php endif; ?>
-                    </ul>
-                </div>
-            </div>
+                                    <div class="ac-item" data-username="<?= htmlspecialchars($userName); ?>">
+                                        <div class="ac-avatar">
+                                            <?= strtoupper(substr($userName, 0, 1)); ?>
+                                        </div>
 
-            <div class="col-md-8 chat-detail">
-                <div class="panel-card" id="chat-window">
-                    <div class="empty-state text-center" id="empty-chat-state">
-                        <p>Pilih chat dari daftar untuk melihat isi pesan</p>
+                                        <div class="ac-item-content">
+                                            <!-- Baris 1: hanya nama -->
+                                            <div class="ac-item-row">
+                                                <span class="ac-name"><?= htmlspecialchars($userName); ?></span>
+                                            </div>
+
+                                            <!-- Baris 2: pesan kiri, jam + badge kanan -->
+                                            <div class="ac-item-row ac-msg-row">
+                                                <span class="ac-msg">
+                                                    <?= substr(htmlspecialchars($chat['message']), 0, 30); ?>...
+                                                </span>
+
+                                                <div class="ac-right-meta">
+                                                    <?php if (!empty($chat['unread_count'])): ?>
+                                                        <span class="ac-badge"><?= $chat['unread_count']; ?></span>
+                                                    <?php endif; ?>
+                                                    <span class="ac-time"><?= date('H:i', strtotime($chat['timestamp'])); ?></span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                <?php endforeach; ?>
+                            <?php endif; ?>
+                        </div>
                     </div>
 
-                    <div class="chat-content d-none" id="active-chat-content">
-                        <div class="chat-header">
-                            <h5 id="chat-with-username"></h5>
-                        </div>
-                        <div class="chat-messages" id="chat-messages-box">
+                    <div class="ac-detail-panel">
+                        <div class="ac-empty-state" id="empty-chat-state">
+                            <div class="ac-empty-content">
+                                <i class="fa-solid fa-inbox" style="font-size: 80px; color: #ddd;"></i>
+                                <h4 style="margin-top: 20px;">Tidak Ada Percakapan Terpilih</h4>
+                                <p>Pilih salah satu percakapan dari daftar untuk menampilkannya di sini.</p>
                             </div>
-                        <div class="chat-input-area mt-3">
-                            <input type="text" id="admin-message-input" class="form-control" placeholder="Ketik balasan..." disabled>
-                            <button class="btn btn-primary mt-2 w-100" id="admin-send-btn" disabled>Kirim</button>
+                        </div>
+                        <div class="ac-active-window d-none" id="active-chat-content">
+                            <div class="ac-header">
+                                <!-- <div class="ac-profile-pic">U</div> -->
+                                <h5 id="chat-with-username"></h5>
+                            </div>
+                            <div class="ac-messages-body" id="chat-messages-box"></div>
+                            <div class="chat-input-bar">
+                                <input id="admin-message-input" type="text" placeholder="Type a message...">
+                                <button id="admin-send-btn"><i class="fa fa-paper-plane"></i></button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -70,7 +101,8 @@
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-    const chatListItems = document.querySelectorAll('.chat-item');
+
+    const chatListContainer = document.getElementById('chat-list-container');
     const emptyState = document.getElementById('empty-chat-state');
     const activeChat = document.getElementById('active-chat-content');
     const chatHeader = document.getElementById('chat-with-username');
@@ -79,153 +111,219 @@ document.addEventListener('DOMContentLoaded', function () {
     const sendBtn = document.getElementById('admin-send-btn');
 
     let currentUsername = null;
-    const BASE_URL = "<?= BASE_URL; ?>"; 
+    const adminName = 'Admin';
+    const BASE_URL = "<?= BASE_URL; ?>";
 
+    /* ==============================
+       RENDER PESAN (BUBBLE)
+    ============================== */
+    function appendMessage(msg) {
+        const sentByAdmin = msg.sender === 'Admin';
+
+        const timestamp = msg.timestamp 
+            ? new Date(msg.timestamp).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})
+            : new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+
+        const bubble = `
+            <div class="chat-bubble ${sentByAdmin ? 'bubble-admin' : 'bubble-user'}">
+                <p>${msg.message}</p>
+                <span>${timestamp}</span>
+            </div>
+        `;
+
+        messagesBox.insertAdjacentHTML('beforeend', bubble);
+
+        setTimeout(() => {
+            messagesBox.scrollTop = messagesBox.scrollHeight;
+        }, 50);
+    }
+
+    /* ==============================
+       LOAD HISTORY PESAN
+    ============================== */
     async function loadMessages(username) {
+        // if (isLoadingMessages) return;  
+        // isLoadingMessages = true;
         currentUsername = username;
-        
         emptyState.classList.add('d-none');
         activeChat.classList.remove('d-none');
-        chatHeader.innerText = `Chat dengan ${username}`;
-        messageInput.placeholder = `Ketik balasan untuk ${username}...`;
-        messageInput.disabled = false;
-        sendBtn.disabled = false;
+        chatHeader.innerText = username;
 
-        // Mengambil riwayat chat via AJAX ke controller
-        const response = await fetch(`${BASE_URL}/admin/chat/getMessages/${username}`);
-        const messages = await response.json();
+        // Kunci input dulu untuk menghindari race-condition
+        messageInput.disabled = true;
+        sendBtn.disabled = true;
+        messagesBox.innerHTML = `
+            <p style="text-align: center; color: #888; margin-top: 20px;">
+                Memuat percakapan...
+            </p>
+        `;
+        try {
+            const response = await fetch(
+                `${BASE_URL}admin/chat/getMessages?username=${encodeURIComponent(username)}`
+            );
+            const messages = await response.json();
 
-        // Menampilkan pesan-pesan ke layar
-        messagesBox.innerHTML = '';
-        messages.forEach(msg => {
-            appendMessage(msg, msg.sender === 'admin' ? 'Admin' : msg.username);
-        });
+            messagesBox.innerHTML = '';
+
+            if (Array.isArray(messages) && messages.length > 0) {
+                messages.forEach(msg => appendMessage(msg));
+            } else {
+                messagesBox.innerHTML = `
+                    <p style="text-align:center; color:#888; margin-top:20px;">
+                        Belum ada pesan.
+                    </p>`;
+            }
+            // setelah load pesan, input diaktifkan
+            messageInput.disabled = false;
+            sendBtn.disabled = false;
+            messageInput.focus();
+        } catch (error) {
+            console.error("Gagal load messages:", error);
+            messagesBox.innerHTML = `
+                <p style='text-align:center; color:red;'>Gagal memuat percakapan.</p>`;
+        }
+        // isLoadingMessages = false; 
     }
-    
-    // Fungsi untuk menambahkan bubble pesan ke kotak chat
-    function appendMessage(msg, senderName) {
-        const messageClass = msg.sender === 'Admin' ? 'admin-bubble' : 'user-bubble';
-        const bubble = `
-            <div class="message-bubble ${messageClass}">
-                <strong>${msg.sender}:</strong>
-                <p class="mb-0">${msg.message}</p>
-            </div>`;
-        messagesBox.innerHTML += bubble;
-        messagesBox.scrollTop = messagesBox.scrollHeight;
-    }
 
-    // Memberi event listener untuk setiap item di daftar chat
-    chatListItems.forEach(item => {
-        item.addEventListener('click', function () {
-            // Menandai item yang aktif
-            chatListItems.forEach(i => i.classList.remove('active'));
-            this.classList.add('active');
-            
-            const username = this.dataset.username;
-            loadMessages(username);
-        });
-    });
+    /* ==============================
+       UPDATE DAFTAR CHAT
+    ============================== */
+    function updateChatList(data) {
+        const userInList = (data.sender === adminName) ? data.recipient : data.sender;
+        if (!userInList) return;
 
-    // --- KONEKSI WEBSOCKET UNTUK ADMIN ---
-    const conn = new WebSocket('ws://localhost:8080');
-
-    conn.onopen = function(e) {
-        console.log("Koneksi admin ke WebSocket berhasil!");
-        // Mengidentifikasi diri sebagai admin ke server
-        conn.send(JSON.stringify({type: 'init', role: 'admin'}));
-    };
-
-    conn.onmessage = function(e) {
-        const data = JSON.parse(e.data);
-        if (data.type !== 'chat') return;
-
-        // --- LOGIKA REAL-TIME UNTUK DAFTAR CHAT ---
-        const chatListContainer = document.getElementById('chat-list-container');
-        let existingItem = document.querySelector(`.chat-item[data-username="${data.username}"]`);
+        let existingItem = document.querySelector(`.ac-item[data-username="${userInList}"]`);
 
         if (existingItem) {
-            // Jika user sudah ada di daftar, pindahkan ke atas dan update pesannya
-            existingItem.querySelector('p').innerText = data.message.substring(0, 30) + '...';
+            const msgRow = existingItem.querySelector('.ac-msg');
+            if (msgRow) msgRow.textContent = data.message.substring(0, 30) + "...";
             chatListContainer.prepend(existingItem);
-        } else if (data.sender_role === 'user') {
-            // Jika user baru dan bukan admin, buat item daftar baru
-            const newItem = document.createElement('li');
-            newItem.className = 'list-group-item chat-item';
-            newItem.dataset.username = data.username;
-            newItem.style.cursor = 'pointer';
-            newItem.innerHTML = `
-                <strong>${data.username}</strong>
-                <p class="mb-0 text-muted">${data.message.substring(0, 30)}...</p>
-                <small class="text-muted float-right">${new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}</small>
-            `;
-            // Tambahkan event listener ke item baru
-            newItem.addEventListener('click', function() {
-                chatListItems.forEach(i => i.classList.remove('active'));
+        }
+    }
+
+    /* ==============================
+       WEBSOCKET HANDLING
+    ============================== */
+    const conn = new WebSocket('ws://localhost:8080');
+
+    conn.onopen = () => {
+        console.log("Admin WebSocket connected");
+        conn.send(JSON.stringify({ type: 'init', role: 'admin', username: adminName }));
+    };
+
+    conn.onmessage = (e) => {
+        const data = JSON.parse(e.data);
+
+        if (data.type !== 'chat') return;
+
+        // Jangan load ulang pesan jika admin sendiri yang mengirim
+        if (data.sender === adminName) {
+            appendMessage(data);
+            return;
+        }
+
+        // Jika pesan untuk user yang sedang dibuka → tampilkan
+        if (data.sender === currentUsername || data.recipient === currentUsername) {
+            appendMessage(data);
+        }
+
+        // Update daftar chat kiri
+        updateChatList(data);
+
+        // Aktifkan input bar lagi
+        messageInput.disabled = false;
+        sendBtn.disabled = false;
+    };
+
+    /* ==============================
+       KIRIM PESAN KE WEBSOCKET + DATABASE
+    ============================== */
+    async function sendMessage() {
+        const message = messageInput.value.trim();
+        if (!message || !currentUsername) return;
+
+        const payload = {
+            sender: adminName,
+            recipient: currentUsername,
+            message: message,
+            timestamp: new Date().toISOString()
+        };
+
+        // simpan database
+        fetch(`${BASE_URL}admin/chat/saveMessage`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+        });
+
+        // kirim websocket
+        conn.send(JSON.stringify({
+            type: 'chat',
+            sender: adminName,
+            recipient: currentUsername,
+            message: message,
+            timestamp: payload.timestamp
+        }));
+
+        appendMessage(payload);
+        messageInput.value = "";
+    }
+
+    /* ==============================
+       EVENT LISTENERS
+    ============================== */
+    function addEventListenersToChatItems() {
+        document.querySelectorAll('.ac-item').forEach(item => {
+            item.addEventListener('click', function () {
+                document.querySelectorAll('.ac-item').forEach(i => i.classList.remove('active'));
                 this.classList.add('active');
                 loadMessages(this.dataset.username);
             });
-            chatListContainer.prepend(newItem);
-        }
-
-         // Jika pesan yang masuk adalah untuk user yang chatnya sedang dibuka
-        if (data.username === currentUsername || data.recipient === currentUsername) {
-            appendMessage(data, data.sender_role === 'admin' ? 'Admin' : data.username);
-        }
-    };
-    
-    // Fungsi untuk mengirim pesan dari admin
-    function sendMessage() {
-        const message = messageInput.value.trim();
-        if (message === '' || !currentUsername) return;
-
-        const data = {
-            type: 'chat',
-            sender_role: 'admin', // Menggunakan sender_role agar konsisten dengan server
-            message: message,
-            recipient: currentUsername // Mengirim ke user yang chatnya sedang dibuka
-        };
-
-        conn.send(JSON.stringify(data));
-        messageInput.value = '';
+        });
     }
 
+    addEventListenersToChatItems();
+
     sendBtn.addEventListener('click', sendMessage);
-    messageInput.addEventListener('keypress', function(e) {
-        if (e.key === 'Enter') {
+    messageInput.addEventListener('keypress', (e) => {
+        if (e.key === "Enter") {
+            e.preventDefault();
             sendMessage();
         }
     });
+
+    /* ==============================
+       SELECT2 SEARCH USER
+    ============================== */
+    $('#chat-search-select').select2({
+        placeholder: "Search user...",
+        width: '100%',
+        ajax: {
+            url: "<?= BASE_URL ?>admin/chat/searchUsers",
+            dataType: "json",
+            data: params => ({
+                term: params.term || ''
+            }),
+            processResults: data => ({
+                results: data.map(u => ({
+                    id: u.username,          // tetap nim (buat chat / primary key)
+                    text: u.nama             // YANG DITAMPILKAN = NAMA
+                    // kalau mau: text: `${u.nama} (${u.username})`
+                }))
+            })
+        }
+    });
+
+
+    // ketika pilih user
+    $('#chat-search-select').on('select2:select', function (e) {
+        const username = e.params.data.id;   // id = nim / username yg dipakai di chat_history
+        loadMessages(username);
+    });
+
+    $('#create-chat-btn').click(() => {
+        $('#chat-search-select').select2('open');
+    });
+
 });
 </script>
-
-<style>
-/* Anda bisa memindahkan style ini ke file CSS utama Anda */
-.chat-messages {
-    height: 450px;
-    overflow-y: auto;
-    border: 1px solid #ddd;
-    padding: 15px;
-    display: flex;
-    flex-direction: column;
-}
-.message-bubble {
-    border-radius: 15px;
-    padding: 10px 15px;
-    margin-bottom: 10px;
-    max-width: 75%;
-    word-wrap: break-word;
-}
-.user-bubble {
-    background-color: #f1f0f0;
-    align-self: flex-start;
-}
-.admin-bubble {
-    background-color: #0d6efd;
-    color: white;
-    align-self: flex-end;
-}
-.list-group-item.active {
-    background-color: #e7f1ff;
-    border-color: #0d6efd;
-}
-</style>

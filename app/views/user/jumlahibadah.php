@@ -2,184 +2,189 @@
 
   <!-- Header -->
   <div class="ti-header">
-    <button class="ti-back-btn">← Kembali</button>
-    <h1>Jumlah Ibadah</h1>
-    <p>Rekap kehadiran ibadah dan aktivitas spiritual</p>
+    <a href="<?php echo BASE_URL; ?>user/home" class="ti-back-btn">← Back</a>
+    <h1>Total Presence</h1>
+    <p>Rekap kehadiran ibadah</p>
   </div>
 
   <!-- User Card -->
   <div class="ti-user-card">
+
     <div class="ti-user-info">
-      <div class="ti-avatar"></div>
       <div>
-        <h3>John Doe</h3>
-        <p>NIM: 2021001234</p>
-        <p>Semester 6</p>
+        <h2><?= htmlspecialchars($nama ?? 'Tidak diketahui'); ?></h2>
+        <p>NIM: <?= htmlspecialchars($nim ?? '-'); ?></p>
       </div>
     </div>
+
     <div class="ti-total-ibadah">
-      <span>23</span>
-      <p>Total Ibadah</p>
+      <span><?= htmlspecialchars($total_ibadah ?? 0); ?></span>
+      <p>Total Presence</p>
     </div>
+
   </div>
+
+  <?php if (!empty($presensi_pending)): ?>
+    <div class="ti-alert ti-alert-pending">
+      <i class="fas fa-hourglass-half"></i>
+      <div>
+        <strong>Presensi kamu sudah terkirim!</strong>
+        <p>Data kehadiran sedang menunggu verifikasi dan persetujuan admin.</p>
+      </div>
+    </div>
+  <?php endif; ?>
 
   <!-- Ibadah Cards -->
-  <div class="ti-ibadah-cards">
-
-    <div class="ti-card ti-success">
-      <h4>Ibadah Wajib <span class="ti-status">Tercapai</span></h4>
-      <p>IPMB, Natal, dan Paskah</p>
-      <div class="ti-stats">
-        <strong>3/3</strong>
-        <span class="ti-persen ti-green">100%</span>
-      </div>
-      <div class="ti-progress"><div style="width:100%"></div></div>
-      <small>Target: 3 ibadah per semester</small>
+  <div class="ti-card">
+    <h4>Ibadah Wajib <span class="ti-status"><?= htmlspecialchars($status_wajib) ?></span></h4>
+    <p>IPMB, Natal, dan Paskah</p>
+    <div class="ti-stats">
+      <strong><?= $wajib ?>/<?= $target_wajib ?></strong>
+      <span class="ti-persen">
+        <?= round(min(($wajib / $target_wajib) * 100, 100)) ?>%
+      </span>
     </div>
-
-    <div class="ti-card ti-warning">
-      <h4>Ibadah Sivitas <span class="ti-status">Hampir Tercapai</span></h4>
-      <p>Ibadah bersama sivitas akademika</p>
-      <div class="ti-stats">
-        <strong>8/10</strong>
-        <span class="ti-persen ti-orange">80%</span>
-      </div>
-      <div class="ti-progress"><div style="width:80%"></div></div>
-      <small>Target: 10 ibadah per semester</small>
+    <div class="ti-progress">
+      <div style="width:<?= min(($wajib / $target_wajib) * 100, 100) ?>%"></div>
     </div>
-
-    <div class="ti-card ti-success">
-      <h4>Ibadah PM <span class="ti-status">Tercapai</span></h4>
-      <p>Persekutuan Mahasiswa</p>
-      <div class="ti-stats">
-        <strong>12/10</strong>
-        <span class="ti-persen ti-green">120%</span>
-      </div>
-      <div class="ti-progress"><div style="width:100%"></div></div>
-      <small>Target: 10 ibadah per semester</small>
-    </div>
-
+    <small>Target: <?= $target_wajib ?> ibadah per semester</small>
   </div>
-</div>
 
-<!-- Aktivitas Terbaru -->
- <div class="ti-container">
-<div class="ti-section ti-activity-box">
-  <h3><i class="fas fa-clock"></i> Aktivitas Terbaru</h3>
-  <p class="ti-subtext">Riwayat kehadiran ibadah dalam 30 hari terakhir</p>
-
-  <div class="ti-activity-list">
-    <div class="ti-activity-item">
-      <span class="ti-dot ti-blue"></span>
-      <div class="ti-activity-info">
-        <strong>Ibadah Minggu Voxa</strong>
-        <small>15 Desember 2024, 09:00</small>
-      </div>
-      <span class="ti-status hadir">Hadir</span>
+  <div class="ti-card">
+    <h4>Ibadah Sivitas <span class="ti-status"><?= htmlspecialchars($status_sivitas) ?></span></h4>
+    <p>Ibadah bersama sivitas akademika</p>
+    <div class="ti-stats">
+      <strong><?= $sivitas ?>/<?= $target_sivitas ?></strong>
+      <span class="ti-persen">
+        <?= round(min(($sivitas / $target_sivitas) * 100, 100)) ?>%
+      </span>
     </div>
-
-    <div class="ti-activity-item">
-      <span class="ti-dot ti-gold"></span>
-      <div class="ti-activity-info">
-        <strong>Persekutuan PM</strong>
-        <small>12 Desember 2024, 19:00</small>
-      </div>
-      <span class="ti-status hadir">Hadir</span>
+    <div class="ti-progress">
+      <div style="width:<?= min(($sivitas / $target_sivitas) * 100, 100) ?>%"></div>
     </div>
-
-    <div class="ti-activity-item">
-      <span class="ti-dot ti-gold"></span>
-      <div class="ti-activity-info">
-        <strong>Ibadah Sivitas</strong>
-        <small>10 Desember 2024, 10:00</small>
-      </div>
-      <span class="ti-status hadir">Hadir</span>
-    </div>
-
-    <div class="ti-activity-item">
-      <span class="ti-dot ti-gray"></span>
-      <div class="ti-activity-info">
-        <strong>Bible Study PM</strong>
-        <small>8 Desember 2024, 18:30</small>
-      </div>
-      <span class="ti-status tidak-hadir">Tidak Hadir</span>
-    </div>
-
-    <div class="ti-activity-item">
-      <span class="ti-dot ti-blue"></span>
-      <div class="ti-activity-info">
-        <strong>Ibadah Minggu Voxa</strong>
-        <small>8 Desember 2024, 09:00</small>
-      </div>
-      <span class="ti-status hadir">Hadir</span>
-    </div>
+    <small>Target: <?= $target_sivitas?> ibadah per semester</small>
   </div>
-</div>
-</div>
+
+  <div class="ti-card">
+    <h4>Ibadah PM <span class="ti-status"><?= htmlspecialchars($status_pm) ?></span></h4>
+    <p>Persekutuan Mahasiswa</p>
+    <div class="ti-stats">
+      <strong><?= $pm ?>/<?= $target_pm ?></strong>
+      <span class="ti-persen">
+        <?= round(min(($pm / $target_pm) * 100, 100)) ?>%
+      </span>
+    </div>
+    <div class="ti-progress">
+      <div style="width:<?= min(($pm / $target_pm) * 100, 100) ?>%"></div>
+    </div>
+    <small>Target: <?= $target_pm ?> ibadah per semester</small>
+  </div>
 
 
-  <!-- Pencapaian & Target -->
-<div class="ti-container">
-<div class="ti-grid-2">
-  <!-- Pencapaian -->
-  <div class="ti-section ti-achievement-box">
-    <h3><i class="fas fa-award"></i> Pencapaian</h3>
-    <ul class="ti-achievements">
-      <li class="ti-blue">
-        <i class="fas fa-check-circle"></i>
-        <div>
-          <strong>Perfect Attendance</strong>
-          <small>Hadir 100% ibadah wajib</small>
+  <!-- Surat Ibadah -->
+  <div class="ti-container">
+    <div class="ti-section ti-syarat-box">
+        <h3><i class="fas fa-graduation-cap"></i> Status Syarat Kelulusan</h3>
+        <p class="ti-subtext">Progres pemenuhan ibadah untuk syarat kelulusan.</p>
+
+        <ul class="ti-syarat-list">
+          <li>
+            <div class="ti-syarat-info">
+              <?php if ($syarat_kelulusan_terpenuhi): ?>
+                <i class="fas fa-check-circle ti-green"></i>
+                <strong>Total Ibadah (≥ <?= $target_kelulusan ?>)</strong>
+              <?php else: ?>
+                <i class="fas fa-times-circle ti-red"></i>
+                <strong>Total Ibadah (≥ <?= $target_kelulusan ?>)</strong>
+              <?php endif; ?>
+            </div>
+            <div class="ti-syarat-status">
+              <span><?= $total_ibadah ?> / <?= $target_kelulusan ?></span>
+            </div>
+          </li>
+        </ul>
+
+        <div class="ti-surat-action">
+            <?php if ($syarat_kelulusan_terpenuhi): ?>
+                <?php if ($surat_diterbitkan): ?>
+                    <p class="ti-status-message ti-success">
+                        <i class="fas fa-award"></i> Selamat! Anda telah memenuhi syarat dan surat keterangan telah diterbitkan.
+                    </p>
+                    <a href="<?= BASE_URL ?>user/jumlahibadah/unduh_surat" class="ti-btn-primary" target="_blank">
+                        <i class="fas fa-download"></i> Unduh Surat Keterangan
+                    </a>
+                <?php else: ?>
+                    <p class="ti-status-message ti-pending">
+                        <i class="fas fa-hourglass-half"></i> Surat sedang diproses oleh admin dan akan segera tersedia.
+                    </p>
+                <?php endif; ?>
+            <?php else: ?>
+                <p class="ti-status-message ti-info">
+                    <i class="fas fa-info-circle"></i> Surat akan muncul setelah total ibadah mencapai <?= $target_kelulusan ?>.
+                </p>
+            <?php endif; ?>
+
         </div>
-      </li>
-      <li class="ti-gold">
-        <i class="fas fa-star"></i>
-        <div>
-          <strong>Active Participant</strong>
-          <small>Aktif di kegiatan PM</small>
-        </div>
-      </li>
-      <li class="ti-gray">
-        <i class="fas fa-leaf"></i>
-        <div>
-          <strong>Spiritual Leader</strong>
-          <small>Belum tercapai</small>
-        </div>
-      </li>
-    </ul>
+    </div>
   </div>
-
-  <!-- Target Semester -->
-  <div class="ti-section ti-target-box">
-    <h3><i class="fas fa-bullseye"></i> Target Semester</h3>
-    <div class="ti-target">
-      <p>Ibadah Wajib <span>3/3</span></p>
-      <div class="ti-progress"><div style="width:100%"></div></div>
-    </div>
-    <div class="ti-target">
-      <p>Ibadah Sivitas <span>8/10</span></p>
-      <div class="ti-progress"><div style="width:80%"></div></div>
-    </div>
-    <div class="ti-target">
-      <p>Ibadah PM <span>12/10</span></p>
-      <div class="ti-progress"><div style="width:100%"></div></div>
-    </div>
-    <small class="ti-note">Sisa waktu semester: 4 minggu</small>
-  </div>
-</div>
-</div>
-
 
   <!-- Buttons -->
-<div class="ti-actions">
-  <a href="<?php echo BASE_URL; ?>user/presensi" class="ti-btn-primary">
-    Presensi Ibadah
-  </a>
+  <div class="ti-actions">
+    <a href="<?php echo BASE_URL; ?>user/presensi" class="ti-btn-primary">
+      Presensi Ibadah
+    </a>
 
-  <a href="<?php echo BASE_URL; ?>user/calendar" class="ti-btn-outline">
-    Lihat Jadwal Ibadah
-  </a>
+    <a href="<?php echo BASE_URL; ?>user/calendar" class="ti-btn-outline">
+      Lihat Jadwal Ibadah
+    </a>
+  </div>
+
 </div>
 
+<script>
+  // Warna sesuai color map kalender
+  const colorMap = {
+    'WJ': '#6c97f2',   // Ibadah Wajib
+    'SV': '#02b608ff',   // Ibadah Sivitas
+    'PM': '#f48787',   // Ibadah PM
+    // 'PD': '#81e5a5',   // Persekutuan Doa
+  };
 
-</div>
+  // Mewarnai card sesuai jenis ibadah
+  document.querySelectorAll('.ti-card').forEach(card => {
+    const title = card.querySelector('h4').textContent;
+
+    if (title.includes('Wajib')) {
+      card.style.borderLeft = `6px solid ${colorMap['WJ']}`;
+      card.querySelector('.ti-progress div').style.backgroundColor = colorMap['WJ'];
+    } 
+    else if (title.includes('Sivitas')) {
+      card.style.borderLeft = `6px solid ${colorMap['SV']}`;
+      card.querySelector('.ti-progress div').style.backgroundColor = colorMap['SV'];
+    } 
+    else if (title.includes('PM')) {
+      card.style.borderLeft = `6px solid ${colorMap['PM']}`;
+      card.querySelector('.ti-progress div').style.backgroundColor = colorMap['PM'];
+    } 
+    // else if (title.includes('Persekutuan Doa')) {
+    //   card.style.borderLeft = `6px solid ${colorMap['PD']}`;
+    //   card.querySelector('.ti-progress div').style.backgroundColor = colorMap['PD'];
+    // } 
+    // else if (title.includes('Dosen')) {
+    //   card.style.borderLeft = `6px solid ${colorMap['DS']}`;
+    //   card.querySelector('.ti-progress div').style.backgroundColor = colorMap['DS'];
+    // }
+  });
+
+  // Mewarnai titik aktivitas 
+  document.querySelectorAll('.ti-activity-item').forEach(item => {
+    const name = item.querySelector('strong').textContent;
+    const dot = item.querySelector('.ti-dot');
+
+    if (name.includes('Wajib')) dot.style.backgroundColor = colorMap['WJ'];
+    else if (name.includes('Sivitas')) dot.style.backgroundColor = colorMap['SV'];
+    else if (name.includes('PM')) dot.style.backgroundColor = colorMap['PM'];
+    // else if (name.includes('Doa')) dot.style.backgroundColor = colorMap['PD'];
+    // else if (name.includes('Dosen')) dot.style.backgroundColor = colorMap['DS'];
+  });
+</script>

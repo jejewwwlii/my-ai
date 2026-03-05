@@ -1,64 +1,74 @@
 <?php
-// Contoh: data event bisa diambil dari database
-$currentEvent = [
-    "title" => "Ibadah Minggu Voxa",
-    "date" => "15 Desember 2024",
-    "time" => "09:00 - 11:00",
-    "location" => "Aula Utama",
-    "code" => "VOXA1215"
-];
+// Data event dari controller
+// Pastikan controller mengirimkan $currentEvent['poster'] dari tabel jadwal
+// Misal di controller: $data['currentEvent'] = $presensi_model->getEventAktif();
 
-// Cek form submit
-if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    $kode = strtoupper(trim($_POST["kode"]));
-    if ($kode === $currentEvent["code"]) {
-        header("Location: presensi_form.php");
-        exit();
-    } else {
-        $error = "Kode verifikasi salah!";
-    }
-}
+$error = '';
 ?>
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-
 <div class="title-section">
-    <h1>Presensi</h1>
+    <h1>Presence</h1>
 </div>
 
-<section class="presensi-section">
-    <div class="presensi-card">
-        <div class="presensi-icon">
-            <i class="fa-solid fa-lock"></i>
+<section class="pre-section">
+    <div class="pre-card">
+        <div class="pre-card-header">
+            <div class="pre-icon">
+                <i class="fa-solid fa-shield-alt"></i>
+            </div>
+            <h2 class="pre-title">Verifikasi Presensi</h2>
+            <p class="pre-description">Masukkan kode verifikasi untuk mengakses form presensi</p>
         </div>
 
-        <h2>Verifikasi Presensi</h2>
-        <p class="presensi-sub">Masukkan kode verifikasi untuk mengakses form presensi</p>
+        <div class="pre-card-content">
 
-        <div class="presensi-event">
-            <h3><?= $currentEvent["title"]; ?></h3>
-            <p><i class="fa-regular fa-calendar"></i> <?= $currentEvent["date"]; ?></p>
-            <p><i class="fa-regular fa-clock"></i> <?= $currentEvent["time"]; ?></p>
-            <p><i class="fa-solid fa-location-dot"></i> <?= $currentEvent["location"]; ?></p>
+            <!-- Poster Event dari jadwal admin -->
+            <?php if (!empty($currentEvent["poster"])): ?>
+                <div class="pre-event-poster" style="text-align:center; margin-bottom:20px;">
+                    <img src="<?= BASE_URL ?>uploads/poster/<?= htmlspecialchars($currentEvent["poster"]) ?>" 
+                        alt="Poster <?= htmlspecialchars($currentEvent["title"]); ?>" 
+                        style="max-width:100%; border-radius:10px; box-shadow:0 2px 6px rgba(0,0,0,0.2);">
+                </div>
+            <?php else: ?>
+                <div class="pre-event-info" style="text-align:center; color:gray;">
+                    <i class="fa-regular fa-image" style="font-size:2rem; color:#ccc;"></i>
+                    <p style="margin-top:10px;">Tidak ada jadwal ibadah.</p>
+                </div>
+            <?php endif; ?>
+
+            <!-- Info tambahan -->
+            <div class="pre-alert-info">
+                <i class="fa-solid fa-lock"></i>
+                <p>Kode verifikasi akan diberikan oleh pengurus saat kegiatan berlangsung. Sistem ini memastikan presensi hanya dapat dilakukan oleh peserta yang hadir.</p>
+            </div>
+            
+            <?php if (isset($data['error']) && $data['error']): ?>
+                <div class="pre-alert-error">
+                    <p><?= htmlspecialchars($data['error']); ?></p>
+                </div>
+            <?php endif; ?>
+
+            <!-- Form verifikasi -->
+            <?php if (!empty($currentEvent) && $currentEvent['title'] !== "Tidak ada acara aktif"): ?>
+                <form action="<?= BASE_URL ?>user/presensi/verify" method="POST" class="pre-form" id="form-verifikasi">
+                    <div class="pre-form-group">
+                        <label for="verificationCode">Kode Verifikasi</label>
+                        <input type="text" id="verificationCode" name="verificationCode" placeholder="Masukkan kode verifikasi" required class="pre-input">
+                    </div>
+                    <button type="submit" class="pre-button">Verifikasi & Lanjutkan</button>
+                </form>
+            <?php else: ?>
+                <div class="pre-no-event" style="text-align:center; color:#6b7280; margin-top:30px;">
+                    <i class="fa-regular fa-calendar-xmark" style="font-size:2.5rem; color:#ccc;"></i>
+                    <p style="margin-top:10px;">Tidak ada ibadah yang berlangsung hari ini.</p>
+                </div>
+            <?php endif; ?>
+
+            <a href="<?php echo BASE_URL; ?>user/home" class="pre-link-back">Kembali ke Beranda</a>
+
         </div>
-
-        <div class="presensi-info">
-            <p>Kode verifikasi akan diberikan oleh pengurus saat kegiatan berlangsung.  Sistem ini memastikan presensi hanya dapat dilakukan oleh peserta yang hadir.</p>
-        </div>
-
-        <?php if (!empty($error)): ?>
-            <p class="presensi-error"><?= $error; ?></p>
-        <?php endif; ?>
-
-        <form method="POST">
-            <label for="kode">Kode Verifikasi</label>
-            <input type="text" name="kode" id="kode" placeholder="Masukkan kode" required>
-            <small>Contoh kode: <?= $currentEvent["code"]; ?></small>
-            <button type="submit">Verifikasi & Lanjutkan</button>
-        </form>
-
-        <a href="<?php echo BASE_URL; ?>user/home" class="presensi-back">Kembali ke Beranda</a>
     </div>
 </section>
 
@@ -66,43 +76,62 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
 <script>
-    $(document).ready(function () {
-        $('#presensiForm').submit(function (e) {
-            e.preventDefault(); 
+// --- Ambil kode verifikasi aktif setiap 30 detik ---
+function loadKode() {
+    fetch('<?= BASE_URL ?>user/presensi/kodeValid')
+        .then(res => res.json())
+        .then(data => {
+            // Kamu bisa tampilkan kode di elemen lain kalau mau
+            console.log("Kode aktif:", data.kode);
+        });
+}
+loadKode();
+setInterval(loadKode, 30000);
 
-            let formData = new FormData(this);
+// --- Submit form verifikasi ---
+$('#form-verifikasi').on('submit', function(event) {
+    event.preventDefault();
 
-            $.ajax({
-                type: "POST",
-                url: "<?= BASE_URL ?>user/presensi/storeNewData", 
-                data: formData,
-                dataType: "JSON",
-                contentType: false,
-                processData: false,
-                success: function (response) {
-                    if (response.status) {
-                        Swal.fire({
-                            icon: "success",
-                            title: "Berhasil!",
-                            text: response.message || "Presensi berhasil disimpan."
-                        });
-                        $('#presensiForm')[0].reset();
-                    } else {
-                        Swal.fire({
-                            icon: "error",
-                            title: "Gagal!",
-                            text: response.message || "Presensi gagal disimpan. Coba lagi."
-                        });
-                    }
-                },
-                error: function () {
-                    Swal.fire({
-                        icon: "error",
-                        title: "Gagal!",
-                        text: "Terjadi kesalahan saat mengirim data ke server."
-                    });
-                }
+    var form = $(this);
+    var url = form.attr('action');
+    var data = form.serialize();
+
+    Swal.fire({
+        title: 'Memverifikasi...',
+        text: 'Mohon tunggu sebentar',
+        allowOutsideClick: false,
+        didOpen: () => {
+            Swal.showLoading();
+        }
+    });
+
+    $.post(url, data, function(response) {
+        if (response.status === 'success') {
+            window.location.href = response.redirect_url;
+        } else {
+            Swal.fire({
+                icon: 'error',
+                title: 'Gagal!',
+                text: response.message,
             });
+        }
+    }).fail(function() {
+        Swal.fire({
+            icon: 'error',
+            title: 'Oops...',
+            text: 'Terjadi kesalahan saat menghubungi server.',
         });
     });
+});
+
+// --- Klik gambar poster => tampilkan besar ---
+$(document).on('click', '.pre-event-poster img', function(){
+    Swal.fire({
+        imageUrl: $(this).attr('src'),
+        imageAlt: 'Poster Ibadah',
+        showConfirmButton: false,
+        width: 'auto',
+        background: '#000',
+    });
+});
 </script>

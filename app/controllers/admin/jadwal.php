@@ -54,65 +54,98 @@ class jadwal extends Controller {
     public function getSingleJadwal(){
         $allowed = $this->allowed;
         $jadwal_model = new jadwal_model();
-        if($allowed["insert"]) {
-            $cond = [
-                'id_jadwal' => $_POST['id_jadwal'],
-            ];
-            $data = $jadwal_model->getAllJadwal($cond);
-            $result = [
-                'data'=> $data,
-                'status'=> 'success'
-            ];
-            echo json_encode($result);
+        if($allowed["read"]) {
+            $id_jadwal = $_POST['id_jadwal'] ?? null;
+            if (!$id_jadwal) {
+                echo json_encode(['status' => false, 'msg' => 'ID tidak ditemukan.']);
+                return;
+            }
+
+            $cond = ['id_jadwal' => $id_jadwal];
+            $data = $jadwal_model->getAllJadwal($cond, null, false);
+            if ($data && count($data) > 0) {
+                echo json_encode(['status' => true, 'data' => $data[0]]);
+            } else {
+                echo json_encode(['status' => false, 'msg' => 'Data tidak ditemukan.']);
+            }
         }
     }
 
     public function storeNewData(){
-        // var_dump($_POST);
         $allowed = $this->allowed;
         $jadwal_model = new jadwal_model();
-        $jadwal_id = uniqid("jadwal_");
+
         if($allowed["insert"]) {
+            $uploadDir = __DIR__ . '/../../../public/uploads/poster/'; 
+            
+            if (!is_dir($uploadDir)) mkdir($uploadDir, 0777, true);
+
+            $posterName = null;
+            $posterLama = $_POST['poster_lama'] ?? null;
+
+            if (isset($_FILES['poster']) && $_FILES['poster']['error'] !== UPLOAD_ERR_NO_FILE) {
+
+                if ($_FILES['poster']['error'] !== UPLOAD_ERR_OK) {
+                    echo json_encode(['status' => false, 'msg' => 'Upload error, coba lagi.']);
+                    return;
+                }
+
+                $fileTmp   = $_FILES['poster']['tmp_name'];
+                $fileName  = $_FILES['poster']['name'];
+                $fileSize  = $_FILES['poster']['size'];
+                $fileExt   = strtolower(pathinfo($fileName, PATHINFO_EXTENSION));
+                $allowedExt = ['jpg', 'jpeg', 'png'];
+
+                // maksimal 2MB
+                if ($fileSize > 2 * 1024 * 1024) {
+                    echo json_encode(['status' => false, 'msg' => 'Ukuran poster maksimal 2MB.']);
+                    return;
+                }
+
+                if (!in_array($fileExt, $allowedExt)) {
+                    echo json_encode(['status' => false, 'msg' => 'Format poster harus JPG, JPEG, atau PNG.']);
+                    return;
+                }
+
+                $posterName = 'poster_' . uniqid() . '.' . $fileExt;
+
+                if (!move_uploaded_file($fileTmp, $uploadDir . $posterName)) {
+                    echo json_encode(['status' => false, 'msg' => 'Gagal menyimpan file poster.']);
+                    return;
+                }
+            }
+
+            // lanjut proses insert / update
             if(!empty($_POST['id_jadwal'])){
-                 $data = [
+                $data = [
                     'title'=> $_POST['title'],
+                    'kode_jenis_ibadah'=> $_POST['kode_jenis_ibadah'],
                     'description'=> $_POST['description'],
                     'date'=> $_POST['date'],
                 ];
-                $update = $jadwal_model->updateJadwal($data, $_POST['id_jadwal']);
-                if($update){
-                    $result = [
-                        "status" => true,
-                        "msg" => "berhasil"
-                    ];
-                }else{
-                    $result = [
-                        "status" => false,
-                        "msg" => "gagal"
-                    ];
+                if ($posterName) {
+                    $data['poster'] = $posterName;
+
+                    // hapus file lama
+                    if ($posterLama) {
+                        $oldPath = $uploadDir . $posterLama;
+                        if (file_exists($oldPath)) @unlink($oldPath);
+                    }
                 }
-                echo json_encode($result);
-            }else{
+                $update = $jadwal_model->updateJadwal($data, $_POST['id_jadwal']);
+                echo json_encode(["status" => $update ? true : false]);
+            } else {
                 $data = [
                     'id_jadwal' => uniqid("jadwal_"),
                     'title'=> $_POST['title'],
+                    'kode_jenis_ibadah'=> $_POST['kode_jenis_ibadah'],
                     'description'=> $_POST['description'],
                     'date'=> $_POST['date'],
+                    'poster'=> $posterName, 
                     'status'=>1,
                 ];
                 $insert = $jadwal_model->tambahJadwal($data);
-                if($insert){
-                    $result = [
-                        "status" => true,
-                        "msg" => "berhasil"
-                    ];
-                } else {
-                    $result = [
-                        "status" => false,
-                        "msg" => "gagal"
-                    ];
-                }
-                echo json_encode($result);
+                echo json_encode(["status" => $insert ? true : false]);
             }
         }
     }
@@ -120,27 +153,48 @@ class jadwal extends Controller {
     public function deleteJadwal(){
         $allowed = $this->allowed;
         $jadwal_model = new jadwal_model();
-        // var_dump(($_POST));
-        // die();
-        if($allowed["delete"]) {
-            $id_jadwal = $_POST['id_jadwal'];
-            $data = [
-                'status'=> 0,
-            ];
-            $delete = $jadwal_model->updateJadwal($data, $id_jadwal);
-            if($delete){
-                $result = [
-                    "status" => true,
-                    "msg" => "berhasil"
-                ];
-            } else {
-                $result = [
+
+        if ($allowed["delete"]) {
+            $id = $_POST['id'] ?? null;
+            if (!$id) {
+                echo json_encode([
                     "status" => false,
-                    "msg" => "gagal"
-                ];
+                    "msg"    => "ID tidak ditemukan"
+                ]);
+                return;
             }
-            echo json_encode($result);
+
+            // 1. Ambil row untuk tahu nama file poster
+            $row = $jadwal_model->getJadwalById($id);
+            if ($row && count($row) > 0) {
+                $poster = $row[0]['poster'] ?? null;
+
+                if ($poster) {
+                    $uploadDir  = __DIR__ . '/../../../public/uploads/poster/';
+                    $posterPath = $uploadDir . $poster;
+
+                    if (file_exists($posterPath)) {
+                        @unlink($posterPath);
+                    }
+                }
+            }
+
+            // 2. Hapus row dari database (pakai kolom id)
+            $jadwal_model->deleteJadwal($id);
+
+            echo json_encode([
+                "status" => true,
+                "msg"    => "berhasil"
+            ]);
         }
+    }
+
+    public function getJenisIbadah() {
+        $db = new MyQuery();
+        $sql = "SELECT kode_jenis_ibadah, nama_jenis_ibadah FROM master_jenis_ibadah WHERE status = 1";
+        $jenis = $db->runDirectQuery($sql);
+
+        echo json_encode(['status' => true, 'data' => $jenis]);
     }
 
 }

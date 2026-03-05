@@ -17,6 +17,7 @@
 
     <!-- Font Awesome CSS -->
 	<link rel="stylesheet" href="<?php echo BASE_URL; ?>_lib/fontawesome/css/all.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
 	<!-- Vendor -->
 	<link rel="stylesheet" href="<?php echo BASE_URL; ?>_lib/fontawesome/css/fontawesome.css">
@@ -64,6 +65,13 @@
 	<link rel="stylesheet" href="<?php echo BASE_URL; ?>_lib/sweetalert/dist/sweetalert2.min.css">
 	<script src="<?php echo BASE_URL; ?>_lib/sweetalert/dist/sweetalert2.all.min.js"></script>
 
+	<!-- DataTables Responsive (Bootstrap 4) -->
+	<link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.bootstrap4.min.css">
+
+	<!-- DataTables Responsive JS -->
+	<script src="https://cdn.datatables.net/responsive/2.5.0/js/dataTables.responsive.min.js"></script>
+	<script src="https://cdn.datatables.net/responsive/2.5.0/js/responsive.bootstrap4.min.js"></script>
+
 	<!-- Highcharts JS -->
 	<script src="<?php echo BASE_URL; ?>_lib/highcharts/highcharts.src.js"></script>
 	<script src="<?php echo BASE_URL; ?>_lib/highcharts/highcharts-more.js"></script>
@@ -81,16 +89,20 @@
 	}
 	.buttons-columnVisibility,
 	.buttons-colvisRestore {
-		 font-size: 11px !important;
+		font-size: 11px !important;
 	    width: 45% !important;
 	    float: left !important;
 	    margin: 5px 7px;
 	}
 	.buttons-colvisRestore {
 		background-color: red !important;
-    background-image: none !important;
-    color: #fff !important;
-    border: 1px solid red !important;
+		background-image: none !important;
+		color: #fff !important;
+		border: 1px solid red !important;
+	}
+
+	.swal2-title {
+		font-size: 1.2rem !important;
 	}
 	</style>
 

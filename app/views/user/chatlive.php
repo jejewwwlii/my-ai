@@ -1,49 +1,113 @@
 <div class="title-section">
     <h1>Chat Live</h1>
-    <p>Berkomunikasi langsung dengan admin</p>
+    <p>Berkomunikasi langsung dengan admin kami</p>
 </div>
 
 <div class="chat-container">
-    <div id="welcome-screen" class="welcome-screen">
-        <h3>Halo, <?= $_SESSION['full_name']; ?> 👋</h3>
-        <p>Selamat datang di layanan Chat Live Spiritualitas.</p>
-        <button id="start-chat-btn">Start New Conversation</button>
+    <div id="welcome-screen">
+        <div class="welcome-content">
+            <h3>Halo, <?= htmlspecialchars($_SESSION['full_name'] ?? 'Tamu'); ?> </h3>
+            <p>Selamat datang di layanan Chat Live. Kami siap membantu Anda.</p>
+            <button id="start-chat-btn">
+                <i class="fa-solid fa-comments"></i>
+                Mulai Percakapan
+            </button>
+        </div>
     </div>
 
     <div id="chat-interface" class="d-none">
-        <div id="chat-box" style="height:300px; overflow-y:auto; border:1px solid #ccc; margin-bottom:10px;"></div>
+        <div class="chat-header">
+            <div class="header-content">
+            <div class="status-indicator <?= $is_online ? 'online' : 'offline'; ?>"></div>
+            <div>
+                <p class="header-title">Live Support</p>
+                <p class="header-status">
+                    <?php if ($is_online): ?>
+                        Admin kami sedang online
+                    <?php else: ?>
+                        Anda akan terhubung dengan Bot
+                    <?php endif; ?>
+                </p>
+            </div>
+        </div>
+        </div>
+        <div id="chat-messages" class="chat-messages">
+            </div>
         <div class="chat-input-area">
-            <input type="text" id="message" placeholder="Tulis pesan..." />
-            <button type="button" id="send-btn">Kirim</button>
+            <input type="text" id="message-input" placeholder="Ketik pesan Anda di sini..." />
+            <button type="button" id="send-btn"><i class="fa-solid fa-paper-plane"></i></button>
         </div>
     </div>
 </div>
 
+<script src="https://kit.fontawesome.com/your-fontawesome-kit.js" crossorigin="anonymous"></script> 
 <script>
-let conn;
-const username = <?= isset($username) ? json_encode($username) : json_encode("Guest"); ?>;
-
-
-
 document.addEventListener('DOMContentLoaded', function () {
-    // Bagian ini tidak berubah, semua elemen UI Anda tetap sama
     const startBtn = document.getElementById("start-chat-btn");
     const welcomeScreen = document.getElementById("welcome-screen");
     const chatInterface = document.getElementById("chat-interface");
-    const chatBox = document.getElementById("chat-box");
+    const chatMessages = document.getElementById("chat-messages");
     const sendBtn = document.getElementById("send-btn");
-    const messageInput = document.getElementById("message");
+    const messageInput = document.getElementById("message-input");
 
-    // --- LOGIKA BARU DIMULAI DI SINI ---
+    const username = <?= json_encode($_SESSION['full_name'] ?? 'Guest'); ?>;
+    let conn;
 
-    async function connectWebSocket() {
+    // Fungsi untuk menampilkan pesan di chat box
+    function appendMessage(sender, message, isUser) {
+        const bubbleClass = isUser ? 'user-bubble' : 'other-bubble';
+        const senderName = isUser ? 'Anda' : (sender === 'Admin Bot' ? 'Bot' : 'Admin');
         
+        const messageElement = document.createElement('div');
+        messageElement.className = `message-bubble ${bubbleClass}`;
+        messageElement.innerHTML = `<b>${senderName}</b><p>${message}</p>`;
+        
+        chatMessages.appendChild(messageElement);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    // Fungsi untuk mengambil dan menampilkan riwayat chat
+    async function loadChatHistory() {
+        try {
+            const response = await fetch("<?= BASE_URL; ?>user/chatlive/getHistory");
+            const messages = await response.json();
+            
+            chatMessages.innerHTML = ''; 
+            messages.forEach(msg => {
+                const isUser = msg.sender === username;
+                appendMessage(msg.sender, msg.message, isUser);
+            });
+        } catch (error) {
+            console.error("Gagal memuat riwayat chat:", error);
+        }
+    }
+
+    // Fungsi untuk mengirim pesan
+    function sendMessage() {
+        const message = messageInput.value.trim();
+        if (!conn || conn.readyState !== WebSocket.OPEN || message === "") {
+            return;
+        }
+
+        const data = {
+            type: 'chat',
+            sender_role: 'user',
+            username: username,
+            message: message
+        };
+
+        conn.send(JSON.stringify(data));
+        appendMessage(username, message, true);
+        messageInput.value = '';
+    }
+
+    // Fungsi untuk koneksi WebSocket
+    function connectWebSocket() {
         conn = new WebSocket("ws://localhost:8080");
 
         conn.onopen = function () {
             console.log("✅ WebSocket connected.");
             sendBtn.disabled = false;
-            // Kirim pesan identifikasi ke server
             conn.send(JSON.stringify({
                 type: 'init',
                 role: 'user',
@@ -53,64 +117,39 @@ document.addEventListener('DOMContentLoaded', function () {
 
         conn.onerror = function (e) {
             console.error("❌ WebSocket error", e);
-            alert("Gagal menyambung ke server.");
+            appendMessage('System', 'Gagal menyambung ke server chat.', false);
             sendBtn.disabled = true;
         };
 
         conn.onmessage = function(e) {
             const data = JSON.parse(e.data);
             if (data.username !== username) {
-                const senderName = data.sender_role === 'admin' ? 'Admin' : data.username;
-                appendMessage(senderName, data.message, 'other');
+                appendMessage(data.sender, data.message, false);
             }
         };
-    }
-    
-    function appendMessage(sender, message, bubbleType) {
-        let bubbleClass = bubbleType === 'user' ? 'user-bubble' : 'other-bubble';
-        let bubble = `
-            <div class="message-bubble ${bubbleClass}">
-                <b>${sender}:</b> ${message}
-            </div>
-        `;
-        chatBox.innerHTML += bubble;
-        chatBox.scrollTop = chatBox.scrollHeight;
+
+        conn.onclose = function() {
+            console.log("WebSocket disconnected. Mencoba menyambung kembali dalam 5 detik...");
+            setTimeout(connectWebSocket, 5000);
+        };
     }
 
-    function sendMessage() {
-        const message = messageInput.value.trim();
-        if (!conn || conn.readyState !== 1 || message === "") {
-            return;
-        }
-
-        conn.send(JSON.stringify({
-            type: 'chat',
-            sender_role: 'user',
-            username: username,
-            message: message
-        }));
-
-        appendMessage('Anda', message, 'user');
-        messageInput.value = '';
-    }
-
+    // Event listener untuk tombol mulai
     startBtn.addEventListener("click", function () {
         welcomeScreen.classList.add("d-none");
         chatInterface.classList.remove("d-none");
-        connectWebSocket(); 
+        loadChatHistory();
+        connectWebSocket();
     });
 
     sendBtn.addEventListener("click", sendMessage);
     messageInput.addEventListener('keypress', function(e) {
         if (e.key === 'Enter') {
+            e.preventDefault();
             sendMessage();
         }
     });
 });
 </script>
 
-<style>
-.message-bubble { border-radius: 10px; padding: 10px; margin-bottom: 10px; max-width: 80%; margin-left: auto; }
-.user-bubble { background-color: #dcf8c6; float: right; clear: both; } 
-.other-bubble { background-color: #ffffff; float: left; clear: both; border: 1px solid #eee; } 
-</style>
+

@@ -1071,11 +1071,25 @@ input:checked + .ns-slider:before {
 }
 /* END NS Table */
 
-/* Table */
+.ns-info-card {
+    display: flex;
+    justify-content: center;
+    height: 100%;
+}
 
+.ns-card {
+    width: 100%;
+    height: 100%;     
+    display: flex;
+    align-items: center;    
+    justify-content: space-between;
+}
+
+/* Table */
 .table-responsive {
     overflow-x: hidden;
     border: 0;
+    overflow-x: auto !important;
 }
 
 .table-responsive:hover {
@@ -1098,6 +1112,20 @@ input:checked + .ns-slider:before {
     --webkit-box-shadow: none;
     background-color: var(--nsc-f7);
 }
+
+@media (max-width: 576px) {
+    .table-responsive {
+        overflow-x: auto;
+    }
+}
+
+@media (max-width: 576px) {
+    #tableVolunteer {
+        min-width: 600px; /* tabel bisa scroll, tidak mepet */
+    }
+}
+
+
 /* END Table */
 
 /* DataTables */
@@ -1133,8 +1161,17 @@ input:checked + .ns-slider:before {
 }
 
 #datatable_paginate {
-    float: right;
+    float: none !important;
+    text-align: center;
+    margin-top: 8px;
 }
+
+#datatable_paginate .pagination {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
 /* END Datatables */
 
 /* Pagination */
@@ -1346,7 +1383,7 @@ select {
 /* Select 2 Configuration */
 .select2-container {
     width: 100% !important;
-    z-index: 2;
+    /* z-index: 2; */
     color: #000;
 }
 
@@ -1367,6 +1404,8 @@ select {
 .select2-dropdown {
     background-color: #fff !important;
     border-color: #eee !important;
+    max-width: 100vw;
+    overflow-x: auto;
 }
 
 .select2-container--default .select2-results__option[aria-selected=true] {
@@ -1898,6 +1937,7 @@ input[type=number] {
   -moz-appearance: textfield;
 }
 
+@alert
 @media (min-width: 0px) AND (max-width: 575px) {
     .d-xs-none {
         display: none!important;
@@ -1947,44 +1987,887 @@ input[type=number] {
     background-color: #f8d7da !important;
 }
 
+div.dataTables_processing {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 10px 20px;
+    background: rgba(0,0,0,0.4);
+    color: white;
+    border-radius: 8px;
+    font-size: 14px;
+    box-shadow: none !important;
+    z-index: 9999;
+}
 
 /* PRESENSI */
 
+#datatable tbody td.nama-click {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+
+/* Fullscreen poster modal base */
 .modal-foto {
-    display: none;
     position: fixed;
-    z-index: 9999;
-    left: 0;
-    top: 0;
-    width: 100vw;
-    height: 100vh;
-    background-color: rgba(0, 0, 0, 0.6);
+    inset: 0;
+    background: rgba(0,0,0,.6);
+    display: flex;
     justify-content: center;
     align-items: center;
+    z-index: 99999;
+
+    /* awalnya tersembunyi */
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease;
 }
 
+/* Saat aktif */
+.modal-foto.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Gambar di modal */
 .modal-foto-img {
-    width: 400px;
-    height: auto;
+    max-width: 90vw;
+    max-height: 90vh;
     border-radius: 12px;
-    padding: 15px;
-    background-color: white;
-    box-shadow: 0 0 30px rgba(0, 0, 0, 0.4);
+    background: white;
+    padding: 10px;
 }
 
+/* Tombol close */
+.close-foto {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 35px;
+    color: white;
+    cursor: pointer;
+    z-index: 100000;
+}
 
 @keyframes zoom {
     from { transform: scale(0.7); }
     to { transform: scale(1); }
 }
 
-.close-foto {
-    position: absolute;
-    top: 30px;
-    right: 40px;
-    color: white;
-    font-size: 30px;
-    font-weight: bold;
-    cursor: pointer;
-    z-index: 10000;
+/* ==========================
+   Admin Chat Section
+========================== */
+.ac-active-window {
+    display: flex;
+    flex-direction: column;
+    flex: 1;       /* isi tinggi .ac-detail-panel */
+    min-height: 0; /* penting supaya .ac-messages-body boleh mengecil & scroll */
 }
+
+.row,
+.col-12,
+#page-content-wrapper,
+.container-fluid {
+    min-height: 0 !important;
+    height: 100%;
+}
+
+.ac-container {
+    height: 78vh;
+    min-height: 0;
+    display: flex;
+    gap: 15px;
+    background: #f7f9fc;
+    padding: 15px;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+/* LEFT PANEL */
+.ac-list-panel {
+    width: 32%;
+    background: white;
+    border-radius: 16px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; 
+}
+
+.ac-list-body {
+    flex: 1;
+    overflow-y: auto;
+    margin-top: 8px;
+}
+
+/* Right Panel */
+.ac-detail-panel {
+    width: 68%;
+    background: white;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;    
+    overflow: hidden; 
+}
+
+/* Top Actions Cleaner */
+.ac-top-actions {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.ac-create-btn {
+    background: #2C7BE5;
+    border: none;
+    padding: 8px 14px;
+    color: white;
+    border-radius: 10px;
+    font-weight: 600;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+}
+
+/* Chat item */
+.ac-item {
+    display: flex;
+    padding: 12px;
+    border-radius: 12px;
+    margin-bottom: 8px;
+    transition: 0.2s;
+}
+
+.ac-item:hover {
+    background: #eef4ff;
+}
+
+.ac-item.active {
+    background: #d9e7ff;
+}
+
+.ac-avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: #2C7BE5;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.ac-item-content {
+    margin-left: 10px;
+    width: 100%;
+}
+
+/* row judul + row pesan di list chat */
+.ac-item-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.ac-badge {
+    background: #e53935;
+    color: #fff;
+    border-radius: 999px;
+    padding: 1px 6px;
+    font-size: 11px;
+}
+
+
+/* Nama user – kalau kepanjangan, di-ellipsis */
+.ac-name {
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Baris pesan + meta kanan */
+.ac-msg-row {
+    margin-top: 2px;
+    align-items: flex-end;  /* biar time di bawah */
+}
+
+/* pesan di kiri */
+.ac-msg {
+    flex: 1;
+    min-width: 0;
+    font-size: 13px;
+    color: #555;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* container di kanan: badge di atas, jam di bawah kanan */
+.ac-right-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    margin-left: 8px;
+    flex-shrink: 0;
+}
+
+/* jam kanan bawah */
+.ac-time {
+    font-size: 12px;
+    color: #999;
+}
+
+
+
+/* --- RIGHT CHAT WINDOW --- */
+.ac-header {
+    padding: 12px 15px;
+    border-bottom: 1px solid #eee;
+    flex-shrink: 0;
+}
+
+/* MESSAGE BODY (INI YANG SCROLL) */
+.ac-messages-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 25px;
+    background: #f4f6fa;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* New bubble style */
+.chat-bubble {
+    max-width: 55%;
+    padding: 12px 14px;
+    border-radius: 16px;
+    font-size: 14px;
+    line-height: 1.4;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+
+.bubble-user {
+    background: white;
+    align-self: flex-start;
+}
+
+.bubble-admin {
+    background: #2C7BE5;
+    color: white;
+    align-self: flex-end;
+}
+
+.chat-bubble span {
+    font-size: 11px;
+    opacity: 0.8;
+    text-align: right;
+}
+
+/* Input bar */
+.chat-input-bar {
+    margin-top: 10px;
+    background: white;
+    border-radius: 14px;
+    border-top: 1px solid #ddd;
+    padding: 14px;
+    display: flex;
+    gap: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.chat-input-bar input {
+    border-radius: 25px !important;
+    border: 1.5px solid #ddd !important;
+    padding: 12px 18px;
+    font-size: 15px;
+    margin-right: 10px;
+    flex: 1;
+}
+
+.chat-input-bar button {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #2C7BE5;
+    color: white;
+    border: none;
+    font-size: 18px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@media (max-width: 768px) {
+    .ac-container { flex-direction: column; }
+
+    .ac-list-panel,
+    .ac-detail-panel {
+        width: 100%;
+        height: 50vh;
+        min-height: 0;
+    }
+
+    .ac-messages-body {
+        height: calc(50vh - 120px);
+    }
+}
+
+/* DASHBOARD */
+@media (max-width: 576px) {
+    #btnAddVolunteer {
+        width: 100%;
+        text-align: center;
+        margin-top: 10px !important;
+    }
+}
+.vol-item {
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    background: #f8f9fa;
+}
+
+.vol-header {
+    width: 100%;
+    padding: 12px 16px;
+    text-align: left;
+    border: none;
+    background: #e9ecef;
+    font-size: 1.1rem;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.vol-header i {
+    transition: 0.3s ease;
+}
+
+.vol-body {
+    padding: 15px 20px;
+    display: none;
+}
+
+.vol-item.active .vol-body {
+    display: block;
+}
+
+.vol-item.active .vol-header i {
+    transform: rotate(180deg);
+}
+
+.vol-action button {
+    margin-right: 8px;
+}
+
+/* PRESENSI */
+#modalTambahPresensi .modal-dialog, #modalHapusImport .modal-dialog {
+    width: 700px;       
+    max-width: 90vw;    
+    margin: 1.75rem auto;
+}
+
+#modalTambahPresensi .modal-content, #modalHapusImport .modal-dialog {
+    border-radius: 14px;
+}
+
+#modalTambahPresensi .modal-header {
+    border-bottom: 0;
+}
+
+#modalTambahPresensi .modal-footer {
+    border-top: 0;
+}
+
+.badge-info {
+    background-color: #17a2b8;
+}
+
+.badge-secondary {
+    background-color: #6c757d;
+}
+
+#datatable td {
+    vertical-align: middle;
+}
+
+/* OVERRIDE FINAL: tombol presensi kotak kecil */
+.presensi-actions .btn-presensi-primary,
+.presensi-actions .btn-presensi-secondary,
+.presensi-actions .btn-presensi-danger {
+    width: 40px !important;
+    min-width: 40px !important;
+    height: 40px !important;
+    padding: 0 !important;
+    border-radius: 8px !important;   /* biar kotak, bukan bulat */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-transform: none;
+}
+
+.presensi-actions .btn-presensi-primary i,
+.presensi-actions .btn-presensi-secondary i,
+.presensi-actions .btn-presensi-danger i {
+    margin: 0;
+    font-size: 16px;
+}
+
+/* ikon di tengah */
+.btn-presensi-primary i,
+.btn-presensi-secondary i,
+.btn-presensi-danger i {
+    margin: 0;
+    font-size: 16px;
+}
+
+/* === Presensi – Filter row lebih compact === */
+#filterPresensiForm .form-control {
+    height: 40px;
+    padding: 6px 12px;
+    border-radius: 6px;
+}
+
+.filter-right-group .btn-filter {
+    width: auto;              
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.filter-date-wrapper {
+    min-width: 260px;   
+}
+
+#filterPresensiForm .btn-filter {
+    height: 25px;
+    padding: 4px 16px;
+    font-size: 13px;
+    width: auto !important;               
+    display: inline-flex !important;      
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+}
+
+@media (max-width: 768px) {
+    .filter-right-group {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filter-date-wrapper {
+        width: 100%;
+    }
+
+    #filterPresensiForm .btn-filter {
+        width: 100%;    
+    }
+}
+
+#filterPresensiForm .filter-row {
+    margin-bottom: 0;
+}
+
+#filterPresensiForm .btn-filter {
+    height: 40px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.presensi-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;          
+    justify-content: flex-start;
+}
+
+@media (max-width: 576px) {
+    .presensi-actions {
+        justify-content: center;
+    }
+}
+
+/* Tombol aksi di tabel presensi (Lihat Foto / Approve / Reject) */
+#datatable .btn-foto,
+#datatable .btn-approve,
+#datatable .btn-reject {
+    padding: 4px 10px;      
+    font-size: 13px;        
+    line-height: 1.5;
+    border-radius: 4px;    
+    box-shadow: none;       
+    text-transform: none;   
+    margin: 2px 3px;       
+}
+
+/* === Palet warna tombol presensi (lebih kalem) === */
+.btn-presensi-primary,
+.btn-presensi-secondary,
+.btn-presensi-danger {
+    min-width: 190px;
+    text-transform: none;
+}
+
+/* Import & Tambah: satu keluarga warna biru */
+.btn-presensi-primary {
+    background-color: #1a73e8;
+    color: #fff;
+}
+
+.btn-presensi-secondary {
+    background-color: #e3f2fd;
+    color: #1a73e8;
+}
+
+/* Hapus: merah tapi lebih soft */
+.btn-presensi-danger {
+    background-color: #ffebee;
+    color: #c62828;
+    border: 1px solid rgba(198, 40, 40, 0.4);
+}
+
+/* Hover state */
+.btn-presensi-primary:hover {
+    background-color: #155ec0;
+    color: #fff;
+}
+
+.btn-presensi-secondary:hover {
+    background-color: #d2e3fc;
+    color: #155ec0;
+}
+
+.btn-presensi-danger:hover {
+    background-color: #ffcdd2;
+    color: #b71c1c;
+}
+
+/* KODE VERIFIKASI */
+#modalKodeVerifikasi {
+    padding: 0 !important;
+}
+
+#modalKodeVerifikasi .modal-dialog.modal-kode-full {
+    margin: 0;
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+}
+
+#modalKodeVerifikasi .modal-content {
+    height: 100%;
+    border-radius: 0;
+    border: 0;
+    box-shadow: none;
+    background: linear-gradient(135deg, #013b69, #0369a1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.kode-modal-wrapper {
+    width: 100%;
+    max-width: 1200px;
+    padding: 60px 40px 50px;
+    color: #ffffff;
+}
+
+.kode-title {
+    font-size: 2.2rem;
+    font-weight: 500;
+}
+
+.kode-display {
+    font-size: 8rem;
+    letter-spacing: 0.4em;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #FFCD58; 
+    text-shadow: 0 6px 18px rgba(0,0,0,0.5);
+}
+
+.kode-timer {
+    font-size: 1.2rem;
+    margin-top: 40px;
+    color: rgba(255,255,255,0.9);
+}
+
+.kode-subtitle {
+    margin-top: 8px;
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.8);
+}
+
+.kode-btn-close {
+    margin-top: 35px;
+    padding: 12px 40px;
+    border-radius: 999px;
+    border: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    background-color: #FFCD58;
+    color: #013b69;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+}
+
+.kode-btn-close:hover,
+.kode-btn-close:focus {
+    background-color: #ffd973;
+    color: #002544;
+    outline: none;
+}
+
+#btnMulaiIbadah {
+    padding: 6px 16px;     
+    font-size: 14px;      
+    border-radius: 6px;    
+    box-shadow: none;      
+    text-transform: none;  
+}
+
+#btnMulaiIbadah i {
+    font-size: 13px;       /* kecilin icon play */
+    margin-right: 6px;     /* kasih jarak dikit sama teks */
+}
+
+/* responsive */
+@media (max-width: 768px) {
+    .kode-modal-wrapper {
+        padding: 40px 20px 32px;
+    }
+
+    .kode-display {
+        font-size: 3.6rem;
+        letter-spacing: 0.25em;
+    }
+
+    .kode-title {
+        font-size: 1.7rem;
+        margin-bottom: 24px;
+    }
+}
+
+/* MODAL JADWAL */
+#modal_jadwal .modal-dialog {
+    max-width: 800px;
+    width: 95%;
+    margin: 1.5rem auto;
+}
+
+#modal_jadwal .modal-content {
+    border-radius: 12px;
+    height: auto;        
+    max-height: none;    
+}
+
+#modal_jadwal .modal-header,
+#modal_jadwal .modal-footer {
+    padding: 10px 20px;
+}
+
+#modal_jadwal .modal-body {
+    padding: 15px 20px;
+    max-height: calc(100vh - 190px);  
+    overflow-y: auto;
+}
+
+#modal_jadwal #poster_preview {
+    display: block;
+    max-width: 160px;
+    max-height: 220px;
+    margin-top: 10px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,.25);
+}
+
+/* Empty state chat – center middle */
+.ac-empty-state {
+    flex: 1;                    /* isi tinggi panel kanan */
+    display: flex;
+    align-items: center;        /* vertical center */
+    justify-content: center;    /* horizontal center */
+}
+
+.ac-empty-content {
+    text-align: center;
+}
+
+/* Tombol SEARCH di halaman Surat */
+.btn-filter-surat {
+    padding: 6px 18px;    
+    font-size: 15px;      
+    border-radius: 6px;   
+    box-shadow: none;     
+    text-transform: uppercase; 
+}
+/* Tombol AKSI kecil */
+.btn-action-surat {
+    padding: 4px 12px;
+    font-size: 11px;
+    text-transform: uppercase;
+    font-weight: 600;
+    border-radius: 999px;
+}
+
+/* ==== AKSI button – warna lebih kalem ==== */
+.btn-action-surat {
+    padding: 4px 14px;
+    font-size: 11px;
+    text-transform: uppercase;
+    font-weight: 600;
+    border-radius: 999px;
+
+    background: #ffffff;
+    color: #1a73e8;                  /* biru */
+    border: 1px solid #d7e3ff;
+    box-shadow: 0 4px 10px rgba(26,115,232,0.18);
+}
+
+.btn-action-surat:hover,
+.btn-action-surat:focus {
+    background: #1a73e8;
+    color: #ffffff;
+    border-color: #1a73e8;
+}
+
+/* DROPDOWN MENU UNTUK AKSI SURAT */
+.dropdown-surat {
+    min-width: 190px;
+    padding: 6px 0;
+    border-radius: 4px;             
+    background: #ffffff;
+    border: 1px solid #d9e2ec;    
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.12);
+}
+
+/* Item di dropdown */
+.dropdown-surat .dropdown-item {
+    font-size: 13px;
+    padding: 6px 14px;
+    display: flex;
+    align-items: center;
+    color: #374151;
+    background: transparent;
+}
+
+.dropdown-surat .dropdown-item i {
+    font-size: 15px;
+    width: 18px;
+    margin-right: 8px;
+    color: #4b5563;
+}
+
+.dropdown-surat .dropdown-item:hover {
+    background-color: #f3f7fb;
+    color: #111827;
+}
+
+/* Disabled (Lihat / Terbitkan kalau belum bisa) */
+.dropdown-surat .dropdown-item.disabled,
+.dropdown-surat .dropdown-item:disabled {
+    color: #cbd5e1;
+    pointer-events: none;
+}
+
+.dropdown-surat .dropdown-item.disabled i,
+.dropdown-surat .dropdown-item:disabled i {
+    color: #e2e8f0;
+}
+
+
+/* === STYLE UMUM: SEARCH & AKSI === */
+.btn-filter-surat,
+.btn-action-surat {
+    padding: 6px 18px;              /* lebih kecil */
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+
+    border-radius: 4px;             /* kotak, bukan pill */
+    border: 1px solid #d9e2ec;      /* border tipis seperti input */
+    box-shadow: none !important;    /* hilangin glow besar bawaan .btn */
+}
+
+.btn-filter-surat {
+    padding: 6px 18px !important;
+    font-size: 13px !important;
+    font-weight: 600;
+    text-transform: uppercase;
+    border-radius: 4px !important;
+    border: 1px solid #1a73e8 !important;
+    background-color: #1a73e8 !important;
+    color: #fff !important;
+    box-shadow: none !important;
+}
+
+.btn-filter-surat:hover,
+.btn-filter-surat:focus {
+    background-color: #155ec0 !important;
+    border-color: #155ec0 !important;
+    color: #fff !important;
+}
+
+.btn-action-surat {
+    padding: 6px 16px !important;
+    font-size: 13px !important;
+    font-weight: 600;
+    text-transform: uppercase;
+    border-radius: 4px !important;
+    border: 1px solid #2c7be5 !important;
+    background-color: #2c7be5 !important;
+    color: #fff !important;
+    box-shadow: none !important;
+}
+
+.btn-action-surat:hover,
+.btn-action-surat:focus {
+    background-color: #1f64cf !important;
+    border-color: #1f64cf !important;
+    color: #fff !important;
+}
+
+/* Tombol kecil untuk pilih poster */
+.btn-poster-chooser {
+    border: 1px solid #000 !important;   /* outline hitam */
+    background: transparent !important;  /* transparan */
+    color: #000 !important;              /* teks hitam */
+    box-shadow: none !important;         /* buang shadow besar .btn */
+    text-transform: none;                /* biar gak full CAPS kalau mau */
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+.btn-poster-chooser:hover,
+.btn-poster-chooser:focus {
+    background: #000 !important;         /* hover: hitam */
+    color: #fff !important;              /* teks putih */
+}
+
+.label-poster {
+    display: block;
+    margin-bottom: 4px;
+}
+

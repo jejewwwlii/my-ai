@@ -10,7 +10,7 @@ class Calendar extends Controller {
         
         $this->view('_user_framework/header');
         $this->view('_user_framework/profilepop');
-        $this->view('user/calendar');
+        $this->view('user/calendar', $data);
         $this->view('_user_framework/footer');
 
 
@@ -25,7 +25,8 @@ class Calendar extends Controller {
             $events[] = [
                 'title' => $j['title'],
                 'start' => $j['date'],
-                'description' => $j['description']
+                'description' => $j['description'],
+                'category' => $j['category']
             ];
         }
 
